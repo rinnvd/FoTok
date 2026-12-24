@@ -104,8 +104,10 @@ jobs:
           umask 077
           export SIGN_KEYSTORE="$RUNNER_TEMP/fotok.keystore"
           trap 'rm -f "$SIGN_KEYSTORE"' EXIT
-          printf '%s' "${KEYSTORE_BASE64:?Set FOTOK_KEYSTORE_BASE64 in Actions secrets}" | base64 --decode > "$SIGN_KEYSTORE"
-          test -s "$SIGN_KEYSTORE"
+          if [[ -n "${KEYSTORE_BASE64:-}" ]]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$SIGN_KEYSTORE"
+            test -s "$SIGN_KEYSTORE"
+          fi
           unset KEYSTORE_BASE64
           ./scripts/build-android.sh armeabi-v7a
           FOTOK_CLASS_PROFILE="$FOTOK_PROFILE" \
@@ -136,7 +138,7 @@ jobs:
           retention-days: 1
 
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'komaruworld/FoTok'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
