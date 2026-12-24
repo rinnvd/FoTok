@@ -7494,6 +7494,10 @@
     .line 1874
     const-string p0, "\u0421\u0442\u0438\u043a\u0435\u0440"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 
     .line 1876
@@ -7508,6 +7512,10 @@
 
     .line 1877
     const-string p0, "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435"
+
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
@@ -7524,6 +7532,10 @@
     .line 1880
     const-string p0, "\u0424\u043e\u0442\u043e"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 
     .line 1882
@@ -7539,6 +7551,10 @@
     .line 1883
     const-string p0, "\u0412\u0438\u0434\u0435\u043e"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 
     .line 1885
@@ -7553,6 +7569,10 @@
 
     .line 1886
     const-string p0, "\u042d\u0444\u0438\u0440"
+
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
@@ -7581,6 +7601,10 @@
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string p1, "\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u00b7 \u0442\u0438\u043f "
+
+    invoke-static {p1}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8252,9 +8276,11 @@
 .end method
 
 .method public static retentionLabel(Landroid/content/Context;)Ljava/lang/String;
-    .registers 2
+    .registers 3
 
     .line 486
+    move-object v1, p0
+
     invoke-static {p0}, Ldev/fotok/bridge/FoTokDeletedMessages;->retentionDays(Landroid/content/Context;)I
 
     move-result p0
@@ -8264,6 +8290,10 @@
 
     .line 488
     const-string p0, "\u041d\u0430\u0432\u0441\u0435\u0433\u0434\u0430"
+
+    invoke-static {v1, p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
@@ -8276,6 +8306,10 @@
     .line 491
     const-string p0, "7 \u0434\u043d\u0435\u0439"
 
+    invoke-static {v1, p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 
     .line 493
@@ -8287,11 +8321,19 @@
     .line 494
     const-string p0, "90 \u0434\u043d\u0435\u0439"
 
+    invoke-static {v1, p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 
     .line 496
     :cond_16
     const-string p0, "30 \u0434\u043d\u0435\u0439"
+
+    invoke-static {v1, p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 .end method
@@ -8603,6 +8645,10 @@
     .line 1156
     const-string p0, "\u0423\u0434\u0430\u043b\u0451\u043d\u043d\u044b\u0439 \u0441\u0442\u0438\u043a\u0435\u0440"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     invoke-virtual {p1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
@@ -8614,6 +8660,10 @@
 
     .line 1158
     const-string p1, "\u0417\u0430\u043a\u0440\u044b\u0442\u044c"
+
+    invoke-static {p1}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     const/4 v0, 0x0
 

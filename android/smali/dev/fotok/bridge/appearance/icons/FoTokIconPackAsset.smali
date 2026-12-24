@@ -163,6 +163,10 @@
 
     const-string v0, " \u043f\u0440\u0438\u043c\u0435\u043d\u0435\u043d\u044b"
 
+    invoke-static {p0, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
@@ -1001,7 +1005,9 @@
 .end method
 
 .method public static selectedName(Landroid/content/Context;)Ljava/lang/String;
-    .registers 2
+    .registers 3
+
+    move-object v1, p0
 
     invoke-static {p0}, Ldev/fotok/bridge/FoTokIconPackAsset;->selectedPack(Landroid/content/Context;)Ljava/lang/String;
 
@@ -1060,6 +1066,10 @@
 
     :default_name
     const-string p0, "\u041e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0435 TikTok-\u0438\u043a\u043e\u043d\u043a\u0438"
+
+    invoke-static {v1, p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 .end method

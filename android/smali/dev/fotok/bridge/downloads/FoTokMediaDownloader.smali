@@ -617,6 +617,10 @@
     :cond_16
     const-string v0, "\u0418\u0441\u0445\u043e\u0434\u043d\u043e\u0435 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u043e"
 
+    invoke-static {v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     :goto_18
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -658,6 +662,10 @@
 
     const-string v3, " \u041a\u0431\u0438\u0442/\u0441"
 
+    invoke-static {v3}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
@@ -689,6 +697,10 @@
     if-eqz p4, :cond_66
 
     const-string p4, "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 MP4 \u0441\u043e \u0437\u0432\u0443\u043a\u043e\u043c"
+
+    invoke-static {p4}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p4
 
     invoke-interface {v0, p4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -908,6 +920,10 @@
 
     const-string v1, "Аватарка"
 
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     const-string v2, ""
 
     const/4 v5, 0x0
@@ -1030,6 +1046,10 @@
     new-instance v0, Ldev/fotok/bridge/FoTokMediaVariant;
 
     const-string v1, "\u0417\u0432\u0443\u043a\u043e\u0432\u0430\u044f \u0434\u043e\u0440\u043e\u0436\u043a\u0430"
+
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     const-string v2, ""
 
@@ -1239,6 +1259,10 @@
 
     const-string v1, "\u0418\u0441\u0442\u043e\u0440\u0438\u044f"
 
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     const-string v2, ""
 
     const/4 v5, 0x0
@@ -1305,6 +1329,10 @@
 
     const-string p0, "%.1f \u041c\u0411"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     invoke-static {v0, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -1338,6 +1366,10 @@
 
     const-string p0, "%.1f \u041a\u0411"
 
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     invoke-static {v0, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -1354,6 +1386,10 @@
     move-result-object p0
 
     const-string p1, " \u0411"
+
+    invoke-static {p1}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1551,6 +1587,10 @@
     if-lez v2, :cond_20
 
     const-string v2, " \u00b7 "
+
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1917,6 +1957,10 @@
 
     const-string v1, "\u0424\u043e\u0442\u043e"
 
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     const-string v2, ""
 
     const/4 v5, 0x0
@@ -2215,6 +2259,10 @@
     iget-object v3, v2, LX/0qco;->LIZ:Lcom/bytedance/tux/sheet/actionsheet/TuxActionSheet;
 
     const-string v4, "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u043e"
+
+    invoke-static {p0, v4}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
 
     iput-object v4, v3, Lcom/bytedance/tux/sheet/actionsheet/TuxActionSheet;->LLJZ:Ljava/lang/CharSequence;
 

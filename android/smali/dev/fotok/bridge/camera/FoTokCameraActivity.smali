@@ -428,7 +428,7 @@
 .end method
 
 .method private closeCamera()V
-    .registers 8
+    .registers 9
 
     iget v0, p0, Ldev/fotok/bridge/FoTokCameraActivity;->generation:I
 
@@ -524,6 +524,10 @@
     iget-object v0, p0, Ldev/fotok/bridge/FoTokCameraActivity;->status:Landroid/widget/TextView;
 
     const-string v4, "\u0417\u0430\u043f\u0438\u0441\u044c \u043f\u0440\u0435\u0440\u0432\u0430\u043d\u0430"
+
+    invoke-static {p0, v4}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_44
@@ -644,6 +648,10 @@
 
     const-string v4, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u0432 \u0433\u0430\u043b\u0435\u0440\u0435\u044e"
 
+    invoke-static {p0, v4}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_ae
     .catch Ljava/lang/RuntimeException; {:try_start_80 .. :try_end_ae} :catch_b3
@@ -670,6 +678,10 @@
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v6, "\u041e\u0448\u0438\u0431\u043a\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u044f: "
+
+    invoke-static {p0, v6}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -707,6 +719,10 @@
     iget-object v0, p0, Ldev/fotok/bridge/FoTokCameraActivity;->record:Landroid/widget/Button;
 
     const-string v1, "\u0417\u0430\u043f\u0438\u0441\u044c"
+
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -936,13 +952,17 @@
 
     const-string v0, "\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c"
 
+    invoke-static {p0, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     return-void
 .end method
 
 .method private openPreview()V
-    .registers 6
+    .registers 7
 
     invoke-direct {p0}, Ldev/fotok/bridge/FoTokCameraActivity;->closeCamera()V
 
@@ -972,6 +992,10 @@
     iget-object v0, p0, Ldev/fotok/bridge/FoTokCameraActivity;->status:Landroid/widget/TextView;
 
     const-string v1, "\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u043a\u0430\u043c\u0435\u0440\u0435"
+
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1008,6 +1032,10 @@
     iget-object v0, p0, Ldev/fotok/bridge/FoTokCameraActivity;->status:Landroid/widget/TextView;
 
     const-string v1, "\u041a\u0430\u043c\u0435\u0440\u0430 \u0438 \u0432\u0438\u0434\u0435\u043e\u043a\u043e\u0434\u0435\u0440 \u043d\u0435 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0438\u043b\u0438 \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u044b\u0439 \u0440\u0435\u0436\u0438\u043c"
+
+    invoke-static {p0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1410,6 +1438,10 @@
 
     const-string v0, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0444\u0430\u0439\u043b \u0432\u0438\u0434\u0435\u043e"
 
+    invoke-static {p0, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-direct {p1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p1
@@ -1418,6 +1450,10 @@
     new-instance p1, Ljava/io/IOException;
 
     const-string v0, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0432\u0438\u0434\u0435\u043e"
+
+    invoke-static {p0, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -2377,6 +2413,10 @@
 
     const-string p1, "\u0417\u0430\u043f\u0438\u0441\u044c Camera2"
 
+    invoke-static {p0, p1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     invoke-virtual {p0, p1}, Ldev/fotok/bridge/FoTokCameraActivity;->setTitle(Ljava/lang/CharSequence;)V
 
     invoke-virtual {p0}, Ldev/fotok/bridge/FoTokCameraActivity;->getWindow()Landroid/view/Window;
@@ -2466,6 +2506,10 @@
     iget-object v1, p0, Ldev/fotok/bridge/FoTokCameraActivity;->record:Landroid/widget/Button;
 
     const-string v2, "\u0417\u0430\u043f\u0438\u0441\u044c"
+
+    invoke-static {p0, v2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -2575,6 +2619,10 @@
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v0, "\u041e\u0448\u0438\u0431\u043a\u0430 \u0432\u0438\u0434\u0435\u043e\u0437\u0430\u043f\u0438\u0441\u0438 ("
+
+    invoke-static {p0, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

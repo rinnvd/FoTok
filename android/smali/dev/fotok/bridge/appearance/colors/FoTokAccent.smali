@@ -347,6 +347,10 @@
 
     if-eqz v0, :plain
 
+    invoke-static {p0, p2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -377,6 +381,10 @@
     move-result v0
 
     if-eqz v0, :plain
+
+    invoke-static {p0, p2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
 
     new-instance v0, Ljava/lang/StringBuilder;
 

@@ -115,6 +115,10 @@
 
     const-string v1, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 RSS \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b"
 
+    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0

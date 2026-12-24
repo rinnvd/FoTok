@@ -395,9 +395,9 @@ mod tests {
 
         catalog.validate().expect("validate localization catalogs");
 
-        assert_eq!(catalog.index.russian_source.len(), 271);
+        assert_eq!(catalog.index.russian_source.len(), 393);
         assert_eq!(catalog.index.english_source.len(), 7);
-        assert_eq!(catalog.index.unique_id_count(), 276);
+        assert_eq!(catalog.index.unique_id_count(), 398);
         assert_eq!(
             catalog.source.translations.get("news.fotok"),
             Some("Новости FoTok")

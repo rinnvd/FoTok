@@ -1749,6 +1749,10 @@
     .line 146
     const-string p2, "UID \u043f\u0443\u0441\u0442\u043e\u0439"
 
+    invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
     invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokFakeStreakClick;->showMessage(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 147
@@ -2018,6 +2022,10 @@
 
     const-string v1, "Preload \u0437\u0430\u043f\u0443\u0449\u0435\u043d, open \u0447\u0435\u0440\u0435\u0437 "
 
+    invoke-static {p1, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -2088,6 +2096,10 @@
     .line 196
     const-string p2, "Open \u0432\u044b\u0437\u0432\u0430\u043d"
 
+    invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
     invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokFakeStreakClick;->showMessage(Landroid/content/Context;Ljava/lang/String;)V
 
     goto :goto_62
@@ -2098,6 +2110,10 @@
 
     .line 199
     const-string p2, "Preload \u0432\u044b\u0437\u0432\u0430\u043d"
+
+    invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
 
     invoke-static {p1, p2}, Ldev/fotok/bridge/FoTokFakeStreakClick;->showMessage(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_62
@@ -2313,6 +2329,10 @@
     .line 80
     const-string v9, "\u041f\u0440\u044f\u043c\u043e \u043e\u0442\u043a\u0440\u044b\u0442\u044c openVideoEdit"
 
+    invoke-static {p1, v9}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
     invoke-static {p1, v9, v8}, Ldev/fotok/bridge/FoTokFakeStreakClick;->checkBox(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/CheckBox;
 
     move-result-object v8
@@ -2330,6 +2350,10 @@
     .line 82
     const-string v10, "Legacy preload \u0447\u0435\u0440\u0435\u0437 LIZIZ"
 
+    invoke-static {p1, v10}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
     invoke-static {p1, v10, v9}, Ldev/fotok/bridge/FoTokFakeStreakClick;->checkBox(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/CheckBox;
 
     move-result-object v9
@@ -2346,6 +2370,10 @@
 
     .line 84
     const-string v11, "Legacy open preview"
+
+    invoke-static {p1, v11}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
 
     invoke-static {p1, v11, v10}, Ldev/fotok/bridge/FoTokFakeStreakClick;->checkBox(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/CheckBox;
 
@@ -2458,6 +2486,10 @@
     .line 108
     const-string v12, "Fake \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043f\u0440\u043e \u0441\u0435\u0440\u0438\u0439\u0447\u0438\u043a"
 
+    invoke-static {p1, v12}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
     invoke-virtual {v5, v12}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v5
@@ -2492,12 +2524,20 @@
     .line 110
     const-string v1, "\u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c"
 
+    invoke-static {p1, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-virtual {v12, v1, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
     .line 129
     const-string v1, "\u041e\u0442\u043c\u0435\u043d\u0430"
+
+    invoke-static {p1, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -2516,6 +2556,10 @@
     .registers 3
 
     .line 487
+    invoke-static {p0, p1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     const/4 v0, 0x1
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;

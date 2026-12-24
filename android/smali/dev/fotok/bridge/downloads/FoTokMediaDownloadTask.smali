@@ -761,6 +761,10 @@
     const-string v5, "\u0412\u0438\u0434\u0435\u043e \u0441\u043a\u0430\u0447\u0430\u043d\u043e"
 
     :show_success
+    invoke-static {v4, v5}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
     invoke-static {v4, v5}, Ldev/fotok/bridge/FoTokFont;->toast(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_8b
     .catchall {:try_start_7a .. :try_end_8b} :catchall_a9
@@ -998,6 +1002,10 @@
     const-string v1, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u0432\u0438\u0434\u0435\u043e"
 
     :show_failure
+    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokFont;->toast(Landroid/content/Context;Ljava/lang/String;)V
 
     return-void

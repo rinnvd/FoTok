@@ -131,6 +131,10 @@
 
     const-string v5, "Скопировать JSON"
 
+    invoke-static {p1, v5}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
     new-instance v10, Ldev/fotok/bridge/FoTokJsonMenuClick;
 
     invoke-direct {v10, p1, p2}, Ldev/fotok/bridge/FoTokJsonMenuClick;-><init>(Landroid/content/Context;Ljava/lang/Object;)V
@@ -327,6 +331,10 @@
     new-instance v4, LX/1Gqu;
 
     const-string v10, "Скопировать JSON"
+
+    invoke-static {v9, v10}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
 
     invoke-direct {v4, v10}, LX/1Gqu;-><init>(Ljava/lang/String;)V
 

@@ -49,6 +49,10 @@
 
     const-string v1, "Open \u0432\u044b\u0437\u0432\u0430\u043d"
 
+    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     # invokes: Ldev/fotok/bridge/FoTokFakeStreakClick;->showMessage(Landroid/content/Context;Ljava/lang/String;)V
     invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokFakeStreakClick;->access$300(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_f

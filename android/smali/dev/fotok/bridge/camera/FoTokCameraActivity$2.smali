@@ -75,6 +75,10 @@
 
     const-string v0, "\u041a\u0430\u043c\u0435\u0440\u0430 \u043e\u0442\u043a\u043b\u043e\u043d\u0438\u043b\u0430 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0440\u0435\u0436\u0438\u043c"
 
+    invoke-static {p1, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-static {p1, v0}, Ldev/fotok/bridge/FoTokCameraActivity;->access$300(Ldev/fotok/bridge/FoTokCameraActivity;Ljava/lang/String;)V
 
     :cond_14
@@ -82,7 +86,7 @@
 .end method
 
 .method public onConfigured(Landroid/hardware/camera2/CameraCaptureSession;)V
-    .registers 4
+    .registers 5
 
     iget v0, p0, Ldev/fotok/bridge/FoTokCameraActivity$2;->val$attempt:I
 
@@ -168,6 +172,12 @@
 
     const-string v1, "\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c"
 
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokCameraActivity$2;->this$0:Ldev/fotok/bridge/FoTokCameraActivity;
+
+    invoke-static {v2, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     iget-object p1, p0, Ldev/fotok/bridge/FoTokCameraActivity$2;->this$0:Ldev/fotok/bridge/FoTokCameraActivity;
@@ -177,6 +187,12 @@
     move-result-object p1
 
     const-string v1, "\u0418\u0434\u0451\u0442 \u0437\u0430\u043f\u0438\u0441\u044c"
+
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokCameraActivity$2;->this$0:Ldev/fotok/bridge/FoTokCameraActivity;
+
+    invoke-static {v2, v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

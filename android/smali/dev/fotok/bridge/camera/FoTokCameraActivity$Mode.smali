@@ -193,10 +193,18 @@
 
     const-string v1, "\u0424\u0440\u043e\u043d\u0442\u0430\u043b\u044c\u043d\u0430\u044f"
 
+    invoke-static {v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     goto :goto_e
 
     :cond_c
     const-string v1, "\u041e\u0441\u043d\u043e\u0432\u043d\u0430\u044f"
+
+    invoke-static {v1}, Ldev/fotok/bridge/FoTokLanguage;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     :goto_e
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;

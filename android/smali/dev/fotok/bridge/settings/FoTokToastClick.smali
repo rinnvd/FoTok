@@ -27,6 +27,10 @@
 
     iget-object v0, p0, Ldev/fotok/bridge/FoTokToastClick;->message:Ljava/lang/String;
 
+    invoke-static {p1, v0}, Ldev/fotok/bridge/FoTokLanguage;->text(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     const/4 v1, 0x1
 
     invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
