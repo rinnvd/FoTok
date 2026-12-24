@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import android.widget.LinearLayout;
 import com.ss.android.ugc.aweme.notice.repo.list.bean.BaseNotice;
 import com.ss.android.ugc.aweme.notice.repo.list.bean.CommentNotice;
-import java.util.Locale;
 
 public final class FoTokNoticeRules {
   private static final String PREFIX = "fotok.notifications.hide_";
@@ -72,47 +71,11 @@ public final class FoTokNoticeRules {
     return (mask & kind) != 0;
   }
 
-  static int category(String tag) {
-    if (tag == null) return 0;
-    switch (tag.toLowerCase(Locale.ROOT)) {
-      case "follow": case "fans": case "new_follower": case "follow_accept": return FOLLOW;
-      case "at": case "at_me": case "mention": case "tag": return MENTION;
-      case "repost_comment": case "comment_repost": case "repost_reply": return REPOST_REPLY;
-      case "reply": case "comment_reply": case "video_reply_comment": case "video_reply_reply": return REPLY;
-      case "comment": return COMMENT;
-      case "repost_digg": case "digg_repost": case "repost_like": case "like_repost": return 2;
-      case "comment_digg": case "digg_comment": case "comment_like": case "like_comment": return 4;
-      case "video_like": case "like_video": case "digg_video": return 1;
-      case "follow_new_video": case "post": return POST;
-      case "profile_view": return PROFILE;
-      case "duet": case "stitch": case "friend": case "live": case "recommend_video": return OTHER;
-      default: return 0;
-    }
-  }
+  static native int category(String tag);
 
   public static boolean hidePush(Context context, String subtype, String item, String channel) {
     return hidePushWithMask(mask(context), subtype, item, channel);
   }
 
-  static boolean hidePushWithMask(int mask, String subtype, String item, String channel) {
-    if (mask == 0) return false;
-    String id = channel == null ? "" : channel.toLowerCase(Locale.ROOT);
-    int suffix = id.indexOf("_associated_");
-    if (suffix >= 0) id = id.substring(0, suffix);
-    if (id.equals("im_push")) return false;
-    int kind = category(subtype);
-    if (kind == 0) kind = category(item);
-    if (kind == 0) {
-      switch (id) {
-        case "follow_push": kind = FOLLOW; break;
-        case "mention_push": kind = MENTION; break;
-        case "follow_new_video_push": kind = POST; break;
-        case "live_push": case "recommend_video_push": case "other_channel": kind = OTHER; break;
-        case "comment_push": kind = COMMENT | REPLY | REPOST_REPLY; break;
-        case "digg_push": kind = 1 | 2 | 4; break;
-        default: return false;
-      }
-    }
-    return (mask & ALL) != 0 || (mask & kind) == kind;
-  }
+  static native boolean hidePushWithMask(int mask, String subtype, String item, String channel);
 }

@@ -94,7 +94,9 @@ fn quoted(units: &[u16], quote: char) -> String {
                 out.push(quote);
             }
             0x20..=0x7e => out.push(unit as u8 as char),
-            _ => write!(out, "\\u{unit:04x}").unwrap(),
+            _ => {
+                let _ = write!(out, "\\u{unit:04x}");
+            }
         }
     }
     out.push(quote);
@@ -389,7 +391,7 @@ pub(crate) fn disassemble(input: &Path, output: &Path) -> Result<()> {
         );
         ensure!(names.insert(name.to_owned()), "duplicate class {name}");
         let file = stage.path().join(format!("{name}.smali"));
-        fs::create_dir_all(file.parent().unwrap())?;
+        fs::create_dir_all(file.parent().context("class file has no parent")?)?;
         fs::write(file, text)?;
     }
     // rename replaces an empty directory on Unix; existing nonempty output stays intact.

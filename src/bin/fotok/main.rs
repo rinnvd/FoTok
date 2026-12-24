@@ -12,6 +12,7 @@ use anyhow::Result;
 
 fn main() -> Result<()> {
     let cli = args::parse();
+    class_profile::validate_bundled()?;
     if let Some(path) = std::env::var_os("FOTOK_CLASS_PROFILE") {
         class_profile::load(std::path::Path::new(&path))?;
     }

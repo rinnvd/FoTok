@@ -50,11 +50,25 @@ pub(crate) fn load(path: &Path) -> Result<()> {
 }
 
 pub(crate) fn classes() -> &'static Classes {
-    &profile().classes
+    if let Some(profile) = profile() {
+        return &profile.classes;
+    }
+    static EMPTY: OnceLock<Classes> = OnceLock::new();
+    EMPTY.get_or_init(|| Classes {
+        feed_panel: String::new(),
+        player: String::new(),
+        first_frame_event: String::new(),
+        like_drawable: String::new(),
+        comment_like: String::new(),
+        compact_comment_like: String::new(),
+        photo_comment_like: String::new(),
+        photo_comment_like_v2: String::new(),
+        template_classes: BTreeMap::new(),
+    })
 }
 
 pub(crate) fn tiktok_version() -> &'static str {
-    &profile().tiktok_version
+    profile().map_or("", |profile| profile.tiktok_version.as_str())
 }
 
 pub(crate) fn hook_classes() -> &'static BTreeMap<String, String> {
@@ -62,29 +76,38 @@ pub(crate) fn hook_classes() -> &'static BTreeMap<String, String> {
     static EMPTY: OnceLock<BTreeMap<String, String>> = OnceLock::new();
     if tiktok_version() == "48.0.4" {
         HOOKS.get_or_init(|| {
-            serde_json::from_str(include_str!("../../../compat/48.0.4/hooks.json")).unwrap()
+            serde_json::from_str(include_str!("../../../compat/48.0.4/hooks.json"))
+                .unwrap_or_default()
         })
     } else {
         EMPTY.get_or_init(BTreeMap::new)
     }
 }
 
-pub(crate) fn bridge_adapter_dir(project_root: &Path) -> PathBuf {
+pub(crate) fn bridge_adapter_dir(project_root: &Path) -> Result<PathBuf> {
     let adapter = profile()
-        .bridge_adapter
-        .as_deref()
-        .or_else(|| default_profile().bridge_adapter.as_deref())
-        .expect("bundled profile must select a bridge adapter");
-    project_root.join("compat").join(adapter)
+        .and_then(|profile| profile.bridge_adapter.as_deref())
+        .or_else(|| bundled_profile().and_then(|profile| profile.bridge_adapter.as_deref()))
+        .context("bundled profile must select a bridge adapter")?;
+    Ok(project_root.join("compat").join(adapter))
 }
 
-fn profile() -> &'static Profile {
-    PROFILE.get().unwrap_or_else(|| default_profile())
+/// Verify the profiles embedded in the binary before starting a command.
+pub(crate) fn validate_bundled() -> Result<()> {
+    parse(DEFAULT_PROFILE).context("load bundled TikTok profile")?;
+    let _: BTreeMap<String, String> =
+        serde_json::from_str(include_str!("../../../compat/48.0.4/hooks.json"))
+            .context("load bundled hook class map")?;
+    Ok(())
 }
 
-fn default_profile() -> &'static Profile {
-    static BUNDLED: OnceLock<Profile> = OnceLock::new();
-    BUNDLED.get_or_init(|| parse(DEFAULT_PROFILE).expect("invalid bundled TikTok profile"))
+fn profile() -> Option<&'static Profile> {
+    PROFILE.get().or_else(bundled_profile)
+}
+
+fn bundled_profile() -> Option<&'static Profile> {
+    static BUNDLED: OnceLock<Option<Profile>> = OnceLock::new();
+    BUNDLED.get_or_init(|| parse(DEFAULT_PROFILE).ok()).as_ref()
 }
 
 fn parse(json: &str) -> Result<Profile> {
@@ -152,5 +175,24 @@ impl Classes {
             &self.photo_comment_like,
             &self.photo_comment_like_v2,
         ]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bundled_profiles_validate() {
+        validate_bundled().expect("bundled profiles");
+        let profile = bundled_profile().expect("bundled profile");
+        assert!(!profile.tiktok_version.is_empty());
+        assert!(profile.bridge_adapter.is_some());
+    }
+
+    #[test]
+    fn invalid_profiles_report_errors() {
+        assert!(parse("{}").is_err());
+        assert!(parse(r#"{"tiktok_version":"","classes":{}}"#).is_err());
     }
 }

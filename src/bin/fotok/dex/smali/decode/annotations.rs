@@ -121,7 +121,7 @@ impl Dex<'_> {
                     0x19 => self.member(false, unsigned as u32)?,
                     0x1a => self.member(true, unsigned as u32)?,
                     0x1b => format!(".enum {}", self.member(false, unsigned as u32)?),
-                    _ => unreachable!(),
+                    _ => bail!("unsupported encoded value type {ty:#x}"),
                 })
             }
             _ => bail!("unsupported encoded value {tag:#x}"),

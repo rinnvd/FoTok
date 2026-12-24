@@ -5,7 +5,8 @@ use aho_corasick::AhoCorasick;
 use crate::smali_patcher::bridge::class_names::ClassNames;
 
 static CLASSES: LazyLock<BTreeMap<String, String>> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("../../../../../compat/48.0.4/hooks.json")).unwrap()
+    serde_json::from_str(include_str!("../../../../../compat/48.0.4/hooks.json"))
+        .unwrap_or_default()
 });
 static NAMES: LazyLock<(ClassNames, ClassNames)> = LazyLock::new(|| {
     let mut backward: BTreeMap<String, String> = CLASSES

@@ -36,7 +36,7 @@ pub fn write_bridge_smali_with_seed(
     let classes = ClassNames::new(&crate::class_profile::classes().template_classes);
     let library = smali_string_escape(&std::env::var("SO_NAME").unwrap_or_else(|_| "fotok".into()));
     let adapter_path =
-        crate::class_profile::bridge_adapter_dir(&project_root).join(TIKTOK_API_SMALI_FILE);
+        crate::class_profile::bridge_adapter_dir(&project_root)?.join(TIKTOK_API_SMALI_FILE);
     let adapter = fs::read_to_string(&adapter_path)
         .with_context(|| format!("read TikTok bridge adapter {}", adapter_path.display()))?;
     let sources = BRIDGE_SMALI_FILES
@@ -150,7 +150,7 @@ fn render_bridge_smali(name: &str, content: &str, version: &str, library: &str) 
         return render_language_smali(&rendered);
     }
     if name == "FoTokDynamicColors.smali" {
-        return Ok(crate::wallpaper::render_lookup(&rendered));
+        return crate::wallpaper::render_lookup(&rendered);
     }
     Ok(rendered)
 }

@@ -1,5 +1,5 @@
 use super::{TransformResult, external_links::method_entry_offset};
-use crate::wallpaper::ROLES;
+use crate::wallpaper::roles;
 use anyhow::{Context, ensure};
 use regex::Regex;
 use std::fmt::Write;
@@ -106,7 +106,8 @@ pub(super) fn patch_fotok_dynamic_colors(content: &str) -> TransformResult<'_> {
         patched,
         "    invoke-virtual {{p0}}, {colors}->LIZ()Z\n    move-result v1"
     )?;
-    for role in ROLES.iter().filter(|role| role.field != "-") {
+    let roles = roles()?;
+    for role in roles.iter().filter(|role| role.field != "-") {
         let field = format!("{colors}->{}:J", role.field);
         ensure!(content.contains(&field), "unknown Compose field {field}");
         writeln!(

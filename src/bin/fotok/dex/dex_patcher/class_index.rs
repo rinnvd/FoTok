@@ -423,7 +423,8 @@ fn dex(
             let mut signatures = Vec::new();
             for (key, values) in &members {
                 let mut parts = key.splitn(4, ' ');
-                let (kind, flags) = (parts.next().unwrap(), parts.next().unwrap());
+                let kind = parts.next().context("missing member kind")?;
+                let flags = parts.next().context("missing member flags")?;
                 for value in values {
                     signatures.push(format!("{kind} {flags} {}", normalized(value)));
                 }
@@ -733,18 +734,21 @@ fn propagate_members(
         let Some(target_members) = new.entries.get(target_owner) else {
             continue;
         };
-        let shape = |key: &str| {
+        let shape = |key: &str| -> Option<String> {
             let mut pieces = key.splitn(4, ' ');
-            let kind = pieces.next().unwrap();
-            let flags = pieces.next().unwrap();
-            pieces.next();
-            format!("{kind} {flags} {}", pieces.next().unwrap())
+            let kind = pieces.next()?;
+            let flags = pieces.next()?;
+            pieces.next()?;
+            Some(format!("{kind} {flags} {}", pieces.next()?))
         };
         let group = |entries: &BTreeMap<String, Vec<String>>| {
             let mut groups = BTreeMap::<String, Vec<String>>::new();
             for (key, values) in entries {
+                let Some(shape) = shape(key) else {
+                    continue;
+                };
                 groups
-                    .entry(shape(key))
+                    .entry(shape)
                     .or_default()
                     .extend(values.iter().cloned());
             }
@@ -786,8 +790,9 @@ fn propagate_members(
         }
     }
     for (source, targets) in proposals {
-        if targets.len() == 1 {
-            let finding = findings.get_mut(&source).unwrap();
+        if targets.len() == 1
+            && let Some(finding) = findings.get_mut(&source)
+        {
             finding.target = targets.into_iter().next();
             finding.status = "unique_member_shape";
         }

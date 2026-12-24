@@ -4,8 +4,8 @@ use std::ptr;
 
 use crate::{palette_styles, profile::RegionProfile};
 use jni::JNIEnv;
-use jni::objects::{JClass, JString};
-use jni::sys::{jint, jintArray, jstring};
+use jni::objects::{JByteArray, JClass, JIntArray, JString};
+use jni::sys::{JNI_FALSE, JNI_TRUE, jboolean, jbyteArray, jint, jintArray, jstring};
 
 fn c_string_or_null(value: &str) -> *mut c_char {
     match CString::new(value) {
@@ -133,6 +133,106 @@ fn jni_new_string(env: &mut JNIEnv, value: &str) -> jstring {
     match env.new_string(value) {
         Ok(value) => value.into_raw(),
         Err(_) => ptr::null_mut(),
+    }
+}
+
+fn jstring_option(env: &mut JNIEnv, value: &JString) -> Option<String> {
+    if value.is_null() {
+        return None;
+    }
+    env.get_string(value)
+        .ok()
+        .map(|value| value.to_string_lossy().into_owned())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_fotok_bridge_FoTokNoticeRules_category(
+    mut env: JNIEnv,
+    _class: JClass,
+    tag: JString,
+) -> jint {
+    let Some(tag) = jstring_option(&mut env, &tag) else {
+        return 0;
+    };
+    crate::bridge::notice_rules::category(Some(&tag))
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_fotok_bridge_FoTokNoticeRules_hidePushWithMask(
+    mut env: JNIEnv,
+    _class: JClass,
+    mask: jint,
+    subtype: JString,
+    item: JString,
+    channel: JString,
+) -> jboolean {
+    let subtype = jstring_option(&mut env, &subtype);
+    let item = jstring_option(&mut env, &item);
+    let channel = jstring_option(&mut env, &channel);
+    let hide = crate::bridge::notice_rules::hide_push_with_mask(
+        mask,
+        subtype.as_deref(),
+        item.as_deref(),
+        channel.as_deref(),
+    );
+    if hide { JNI_TRUE } else { JNI_FALSE }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_fotok_bridge_FoTokShareLinks_directNative(
+    mut env: JNIEnv,
+    _class: JClass,
+    url: JString,
+    model_path: JString,
+) -> jstring {
+    let url = jstring_option(&mut env, &url);
+    let model_path = jstring_option(&mut env, &model_path);
+    let Some(link) = crate::bridge::share_links::direct(url.as_deref(), model_path.as_deref())
+    else {
+        return ptr::null_mut();
+    };
+    jni_new_string(&mut env, &link)
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_fotok_bridge_FoTokPaletteTable_specialize(
+    mut env: JNIEnv,
+    _class: JClass,
+    table: JByteArray,
+    colors: JIntArray,
+) -> jbyteArray {
+    if table.is_null() || colors.is_null() {
+        return ptr::null_mut();
+    }
+    let Ok(input) = env.convert_byte_array(&table) else {
+        return ptr::null_mut();
+    };
+    let Ok(length) = env.get_array_length(&colors) else {
+        return ptr::null_mut();
+    };
+    if length != 65 {
+        let _ = env.throw_new(
+            "java/lang/IllegalArgumentException",
+            "Expected 65 Material You colors",
+        );
+        return ptr::null_mut();
+    }
+    let mut palette = [0_i32; 65];
+    if env.get_int_array_region(&colors, 0, &mut palette).is_err() {
+        return ptr::null_mut();
+    }
+    match crate::bridge::palette_table::specialize(&input, &palette) {
+        Ok(output) => match env.byte_array_from_slice(&output) {
+            Ok(output) => output.into_raw(),
+            Err(_) => ptr::null_mut(),
+        },
+        Err(_) => {
+            let _ = env.throw_new(
+                "java/io/IOException",
+                "Malformed FoTok wallpaper resource table",
+            );
+            ptr::null_mut()
+        }
     }
 }
 

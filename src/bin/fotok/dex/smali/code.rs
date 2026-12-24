@@ -169,7 +169,12 @@ pub(super) fn collect(m: &MethodDef, p: &mut Symbols) -> Result<()> {
         }
         let (op, form, args) = instruction(line)?;
         if has_ref(form) {
-            Reference::parse(op, args.last().unwrap(), &m.id.0)?.collect(p)?;
+            Reference::parse(
+                op,
+                args.last().context("missing reference operand")?,
+                &m.id.0,
+            )?
+            .collect(p)?;
         }
     }
     Ok(())
@@ -296,7 +301,11 @@ fn encode(
         )?)
     };
     let reference = if has_ref(form) {
-        Some(Reference::parse(op, a.last().unwrap(), &m.id.0)?)
+        Some(Reference::parse(
+            op,
+            a.last().context("missing reference operand")?,
+            &m.id.0,
+        )?)
     } else {
         Option::None
     };
@@ -543,7 +552,10 @@ fn assemble_pass(
             );
         }
         if payload {
-            let kind = line.split_whitespace().next().unwrap();
+            let kind = line
+                .split_whitespace()
+                .next()
+                .context("missing payload directive")?;
             let end = format!(".end {}", &kind[1..]);
             let start = i;
             while i < body.len() && body[i] != end {
