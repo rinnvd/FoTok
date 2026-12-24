@@ -595,7 +595,7 @@
 
     const-string v1, "TikTok default"
 
-    const-string v2, "Як у TikTok"
+    const-string v2, "Seperti di TikTok"
 
     const-string v3, "TikTok 默认"
 
@@ -606,7 +606,7 @@
 
     const-string v1, "TikTok default"
 
-    const-string v2, "Як у TikTok"
+    const-string v2, "Seperti di TikTok"
 
     const-string v3, "TikTok 默认"
 
@@ -617,7 +617,7 @@
 
     const-string v1, "Largest part · 2d"
 
-    const-string v2, "Найбільша частина · 2д"
+    const-string v2, "Bagian terbesar · 2hr"
 
     const-string v3, "最大单位 · 2天"
 
@@ -628,7 +628,7 @@
 
     const-string v1, "Two parts · 2d 4h"
 
-    const-string v2, "Дві частини · 2д 4год"
+    const-string v2, "Dua bagian · 2hr 4j"
 
     const-string v3, "两个单位 · 2天 4时"
 
@@ -639,7 +639,7 @@
 
     const-string v1, "All non-zero · 2d 4h 7m 12s"
 
-    const-string v2, "Усі ненульові · 2д 4год 7хв 12с"
+    const-string v2, "Semua bukan nol · 2hr 4j 7m 12d"
 
     const-string v3, "全部非零 · 2天 4时 7分 12秒"
 
@@ -650,7 +650,7 @@
 
     const-string v1, "Date · 07/27/2026"
 
-    const-string v2, "Дата · 27.07.2026"
+    const-string v2, "Tanggal · 27.07.2026"
 
     const-string v3, "日期 · 2026/07/27"
 
@@ -661,7 +661,7 @@
 
     const-string v1, "Custom template"
 
-    const-string v2, "Власний шаблон"
+    const-string v2, "Templat kustom"
 
     const-string v3, "自定义模板"
 
@@ -690,40 +690,18 @@
 
     move-result-object v0
 
-    const-string v1, "en"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :check_ukrainian
-
-    return-object p2
-
-    :check_ukrainian
-    const-string v1, "uk"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :check_chinese
-
-    return-object p3
-
-    :check_chinese
-    const-string v1, "zh-Hans"
+    const-string v1, "id"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :russian
+    if-eqz v0, :english
 
-    return-object p4
+    return-object p3
 
-    :russian
-    return-object p1
+    :english
+    return-object p2
 .end method
 
 .method public static options(Landroid/content/Context;)[Ljava/lang/String;
@@ -898,7 +876,7 @@
 
     const-string v1, "Comment time"
 
-    const-string v2, "Час коментарів"
+    const-string v2, "Waktu komentar"
 
     const-string v3, "评论时间"
 
@@ -909,7 +887,7 @@
 
     const-string v1, "Comment time"
 
-    const-string v2, "Час коментарів"
+    const-string v2, "Waktu komentar"
 
     const-string v3, "评论时间"
 
@@ -920,7 +898,7 @@
 
     const-string v1, "Previous years as dates"
 
-    const-string v2, "Минулі роки — датою"
+    const-string v2, "Tahun sebelumnya sebagai tanggal"
 
     const-string v3, "往年显示日期"
 
@@ -931,7 +909,7 @@
 
     const-string v1, "Old comments match TikTok's date style"
 
-    const-string v2, "Старі коментарі показуються як у TikTok"
+    const-string v2, "Komentar lama mengikuti gaya tanggal TikTok"
 
     const-string v3, "旧评论沿用 TikTok 日期样式"
 
@@ -942,7 +920,7 @@
 
     const-string v1, "Custom time template"
 
-    const-string v2, "Власний шаблон часу"
+    const-string v2, "Templat waktu kustom"
 
     const-string v3, "自定义时间模板"
 
@@ -953,7 +931,7 @@
 
     const-string v1, "Placeholders: {d} {h} {m} {s} {date} {ago}. Zero parts are hidden and units are translated automatically."
 
-    const-string v2, "Плейсхолдери: {d} {h} {m} {s} {date} {ago}. Нульові частини приховуються, одиниці перекладаються автоматично."
+    const-string v2, "Placeholder: {d} {h} {m} {s} {date} {ago}. Bagian nol disembunyikan dan satuan diterjemahkan otomatis."
 
     const-string v3, "占位符：{d} {h} {m} {s} {date} {ago}。零值会隐藏，单位会自动翻译。"
 
@@ -964,7 +942,7 @@
 
     const-string v1, "Save"
 
-    const-string v2, "Зберегти"
+    const-string v2, "Simpan"
 
     const-string v3, "保存"
 
@@ -975,7 +953,7 @@
 
     const-string v1, "Cancel"
 
-    const-string v2, "Скасувати"
+    const-string v2, "Batal"
 
     const-string v3, "取消"
 
@@ -986,7 +964,7 @@
 
     const-string v1, "ago"
 
-    const-string v2, "тому"
+    const-string v2, "lalu"
 
     const-string v3, "前"
 
@@ -997,7 +975,7 @@
 
     const-string v1, "d"
 
-    const-string v2, "д"
+    const-string v2, "hr"
 
     const-string v3, "天"
 
@@ -1008,7 +986,7 @@
 
     const-string v1, "h"
 
-    const-string v2, "год"
+    const-string v2, "j"
 
     const-string v3, "时"
 
@@ -1019,7 +997,7 @@
 
     const-string v1, "m"
 
-    const-string v2, "хв"
+    const-string v2, "m"
 
     const-string v3, "分"
 
@@ -1030,7 +1008,7 @@
 
     const-string v1, "s"
 
-    const-string v2, "с"
+    const-string v2, "d"
 
     const-string v3, "秒"
 

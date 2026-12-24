@@ -1,9 +1,6 @@
 package dev.fotok.bridge;
 
 import android.content.Context;
-import android.content.res.Configuration;
-import android.os.Build;
-import java.util.Locale;
 
 /** Small local vocabulary for update surfaces that are injected without Android resources. */
 final class FoTokUpdatesText {
@@ -39,20 +36,17 @@ final class FoTokUpdatesText {
       "No new builds", "FoTok update is ready", "Android could not install the APK",
       "Android could not open the APK"
     },
-    {"Оновлення FoTok", "Канал оновлень", "Реліз", "Beta", "Дія для нової версії",
-      "Сповістити", "Оновлювати автоматично", "Перевіряти вручну", "Лише безлімітна мережа",
-      "FoTok завантажить невелике оновлення та встановить його у фоні, якщо Android дозволить.",
-      "Увімкнути сповіщення", "Перевірити зараз", "Назад", "Скасувати", "Оновлень немає",
-      "Оновлення готове", "Доступне оновлення FoTok", "Пропустити версію", "Пізніше",
-      "Встановити", "Завантажити", "Завантажити повний APK", "Завантажити повний APK?",
-      "Повний APK", "Дельта", "Версію пропущено", "Показати оновлення", "Оновлення встановлено",
-      "Встановлення скасовано", "Очікуємо на Android", "Відкрити встановлювач Android",
-      "Підтвердити встановлення FoTok", "Канал оновлень недоступний", "Не вдалося перевірити оновлення",
-      "Перевіряємо оновлення…", "Завантажуємо та перевіряємо APK…", "Завантаження скасовано",
-      "Не вдалося завантажити або перевірити APK", "Дозвольте встановлення оновлень у налаштуваннях Android",
-      "Передаємо APK встановлювачу Android…", "Щойно", "Встановлено останню версію",
-      "Нових збірок немає", "Оновлення FoTok готове", "Android не зміг встановити APK",
-      "Android не зміг відкрити APK"
+    {
+      "Pembaruan FoTok", "Saluran pembaruan", "Rilis", "Beta", "Tindakan saat ada versi baru",
+      "Beri tahu saya", "Perbarui otomatis", "Periksa manual", "Hanya jaringan tanpa batas", "FoTok mengunduh pembaruan kecil dan memasangnya di latar belakang jika Android mengizinkan.",
+      "Aktifkan notifikasi", "Periksa sekarang", "Kembali", "Batal", "Tidak ada pembaruan",
+      "Pembaruan siap", "Pembaruan FoTok tersedia", "Lewati versi", "Nanti", "Pasang",
+      "Unduh", "Unduh APK lengkap", "Unduh APK lengkap?", "APK lengkap", "Delta",
+      "Versi dilewati", "Tampilkan pembaruan", "Pembaruan terpasang", "Pemasangan dibatalkan", "Menunggu Android",
+      "Buka penginstal Android", "Konfirmasi pemasangan FoTok", "Saluran pembaruan belum tersedia", "Tidak dapat memeriksa pembaruan", "Memeriksa pembaruan…",
+      "Mengunduh dan memverifikasi APK…", "Pengunduhan dibatalkan", "Tidak dapat mengunduh atau memverifikasi APK", "Izinkan pemasangan pembaruan di pengaturan Android", "Meneruskan APK ke penginstal Android…",
+      "Baru saja", "Versi terbaru sudah terpasang", "Tidak ada build baru", "Pembaruan FoTok siap", "Android tidak dapat memasang APK",
+      "Android tidak dapat membuka APK"
     }
   };
 
@@ -69,24 +63,7 @@ final class FoTokUpdatesText {
     if (index < 0) {
       return source;
     }
-    String language = FoTokLanguage.selected(context);
-    if (FoTokLanguage.AUTO.equals(language)) {
-      language = systemLanguage(context);
-    }
-    if (FoTokLanguage.UKRAINIAN.equals(language)) {
-      return VALUES[1][index];
-    }
-    return FoTokLanguage.RUSSIAN.equals(language)
-            || FoTokLanguage.PRE_REFORM_RUSSIAN.equals(language) ? source : VALUES[0][index];
-  }
-
-  @SuppressWarnings("deprecation")
-  private static String systemLanguage(Context context) {
-    Configuration configuration = context.getResources().getConfiguration();
-    Locale locale = configuration.locale;
-    if (Build.VERSION.SDK_INT >= 24 && !configuration.getLocales().isEmpty()) {
-      locale = configuration.getLocales().get(0);
-    }
-    return locale == null ? FoTokLanguage.ENGLISH : locale.getLanguage();
+    String language = FoTokLanguage.code(context);
+    return FoTokLanguage.INDONESIAN.equals(language) ? VALUES[1][index] : VALUES[0][index];
   }
 }

@@ -4,6 +4,21 @@ use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
 const FOTOK_AB_BOOLEAN_KEYS: &[&str] = &[
+    "profile_left_align_avatar_opt",
+    "profile_left_align_avatar_at_right_opt",
+    "profile_left_align_right_avatar_nickname_opt_v2",
+    "profile_left_align_right_avatar_nickname_wordbreak_opt",
+    "profile_left_align_advance_feature_style_opt",
+    "profile_left_align_cta_style_opt",
+    "profile_left_align_playlist_style_opt",
+    "profile_left_align_tab_icon_opt",
+    "profile_left_align_relation_info_font_size_opt",
+    "studio_save_local_image_with_aiself_watermark",
+    "studio_save_local_with_watermark_in_edit",
+    "creation_ai_live_photo_save_local_add_watermark",
+    "consumption_ai_live_photo_save_local_add_watermark",
+    "consumption_other_ai_live_photo_save_local_add_watermark",
+    "ug_download_remove_play_addr",
     "enable_normal_splash_ad",
     "enable_normal_splash_ad_ab",
     "splash_ad_enable",
@@ -30,144 +45,57 @@ const FOTOK_AB_BOOLEAN_KEYS: &[&str] = &[
     "enable_product_anchor",
     "enable_live_commerce",
     "commerce_enable",
-    "ec_fyp_register_no_limit",
     "ec_live_check_region_when_provide_slot",
+    "studio_publish_limit_hashtag_switch",
+    "ec_fyp_register_no_limit",
+    "offline_mode_count_expand",
     "feed_support_3x_speed",
+    "comment_auto_translation_not_translate_by_default",
     "comment_auto_translation_btn_avoid_like_btn",
     "comment_auto_translation_display_button_under_dnt",
     "comment_auto_translation_enabled",
-    "comment_auto_translation_not_translate_by_default",
     "enable_translate_desc",
     "bio_translation_change_circuit_breaker",
-    "offline_mode_count_expand",
-    "studio_publish_limit_hashtag_switch",
-    "allow_long_video",
-    "enable_arcore",
-    "studio_editor_pro_add_magic_tab_in_pugc",
-    "studio_editor_pro_enable_caption_bulk_edit",
-    "studio_editor_pro_is_auto_open_bulk_edit_after_recognition",
-    "studio_enable_caption_editable_wrapper",
-    "enable_upload_ugc_template_user",
-    "enable_create_new_ugc_template_in_time_for_game",
-    "pugc_async_task_experiment",
-    "pugc_template_swing_switch",
-    "non_ec_creator_sv_should_enable_schedule_post",
-    "enable_aigc_switch",
-    "ec_sv_ai_dubbing_enable",
-    "enable_stream_tts",
-    "visual_search_ai_card_report_refine",
-    "show_allow_visual_search_in_publish_page_settings",
-    "im_message_request_priority_client_ai_enable",
-    "tako_enable_inbox_update",
-    "smart_reply_debug_enable_setting",
-    "enable_im_everyone_popup",
-    "enable_t_im_chat_everyone",
-    "enable_social_avatar_animated_story",
-    "social_avatar_entrance_control_improvement",
-    "im_enable_quick_dm_box_draft",
-    "tt_im_animated_webp_resize_enabled",
-    "minis_share_to_dm_android_enabled",
-    "story_pet_use_keva_cache",
-    "tt_story_use_loop_mode",
-    "story_viewer_list_popup_show_in_country",
-    "live_event_permission",
-    "video_gifts_improv",
-    "live_share_panel_channel_sort_opt",
-    "enable_replay_preload",
-    "enable_replay_reuse",
-    "drama_fyp_auto_play_next_enable",
-    "mini_drama_tab_video_preload",
-    "series_inner_feed_api_preload_enable",
-    "mini_drama_innerfeed_video_play_enable",
-    "studio_save_local_image_with_aiself_watermark",
-    "studio_save_local_with_watermark_in_edit",
-    "creation_ai_live_photo_save_local_add_watermark",
-    "consumption_ai_live_photo_save_local_add_watermark",
-    "consumption_other_ai_live_photo_save_local_add_watermark",
-    "ug_download_remove_play_addr",
-    "profile_left_align_avatar_opt",
-    "profile_left_align_avatar_at_right_opt",
-    "profile_left_align_right_avatar_nickname_opt_v2",
-    "profile_left_align_right_avatar_nickname_wordbreak_opt",
-    "profile_left_align_advance_feature_style_opt",
-    "profile_left_align_cta_style_opt",
-    "profile_left_align_playlist_style_opt",
-    "profile_left_align_tab_icon_opt",
-    "profile_left_align_relation_info_font_size_opt",
 ];
 
 const FOTOK_AB_INT_KEYS: &[&str] = &[
-    "audio_comment_publish",
-    "add_comments_to_favorites",
+    "feed_title_comment_panel_oom_fix",
+    "im_chat_no_hint_experiment",
+    "inbox_bb_archive_rollback",
+    "studio_publish_hashtag_max_limit",
+    "new_bottom_tab_icon2",
+    "tux_dialog_style_upgrade",
+    "tux_profile_icon_update",
+    "long_press_profile_aweme_gesture_exp",
+    "enable_favorite_long_click",
     "dm_customize_message_bubble",
+    "photo_comment_new_anim",
     "comment_sort_opt_style",
     "auchor_with_new_sort",
     "anchor_with_new_sort",
-    "tux_profile_icon_update",
-    "enable_inbox_activity_classification",
-    "inbox_request_filter_icon_exp",
-    "inbox_filter_unread_count_opt",
-    "inbox_bb_archive_enable",
-    "inbox_bb_archive_rollback",
-    "creator_inbox_follower_activity_merge",
-    "new_bottom_tab_icon2",
-    "long_press_profile_aweme_gesture_exp",
-    "photo_comment_new_anim",
-    "tux_dialog_style_upgrade",
     "comment_hate_opt",
     "tt_comment_hate_animation_opt",
-    "enable_favorite_long_click",
+    "inbox_request_filter_icon_exp",
+    "enable_inbox_activity_classification",
+    "inbox_filter_unread_count_opt",
+    "inbox_bb_archive_enable",
+    "creator_inbox_follower_activity_merge",
     "creator_inbox_dm_tab",
     "creator_inbox_dm_tab_name",
     "creator_inbox_experiment",
     "professional_creator_inbox",
-    "feed_title_comment_panel_oom_fix",
-    "studio_publish_hashtag_max_limit",
-    "im_chat_no_hint_experiment",
-    "fyp_auto_scroll",
-    "background_play_enable",
+    "add_comments_to_favorites",
+    "audio_comment_publish",
     "comment_auto_translation_consumer_style",
-    "im_translation_in_dm",
-    "studio_save_local_with_watermark_in_edit",
-    "creation_ai_live_photo_save_local_add_watermark",
-    "consumption_ai_live_photo_save_local_add_watermark",
-    "consumption_other_ai_live_photo_save_local_add_watermark",
-    "ug_download_remove_play_addr",
     "profile_left_align",
     "profile_left_align_avatar_and_info_merge",
     "profile_left_align_ab_group",
     "profile_bg_in_allow_list",
     "profile_bg_enable_consumption_group",
+    "fyp_auto_scroll",
+    "background_play_enable",
+    "im_translation_in_dm",
 ];
-
-const FOTOK_CAMERA_BOOLEAN_KEYS: &[&str] =
-    &["ve_is_in_camera2_blocklist", "ve_enable_camera_api2_detect"];
-
-const FOTOK_CAMERA_INT_KEYS: &[&str] = &["ve_camera_fps_max", "ve_camera_type"];
-
-const FOTOK_UPLOAD_QUALITY_BOOLEAN_KEYS: &[&str] = &[
-    "enable_high_quality_video",
-    "enable_default_open_hd_video_switch",
-    "avtools_enable_hd_import_resolution",
-    "avtools_enable_hd_record_resolution",
-    "enable_1080p_photo_to_video",
-    "enable_4k_import_benchmark",
-    "enable_android_hw_hdr_compile_support",
-    "enable_catch_bean_high_bitrate",
-    "enable_creative_edit_hdr_v2",
-    "enable_fix_hw_hdr_compile",
-    "enable_hq_vframe",
-    "hdr_enable_in_business",
-    "studio_2k_4k_remus_video_res_enable",
-    "studio_enable_HDR_full_link",
-    "studio_enable_force_fast_import_hdr",
-    "studio_enable_hdr_full_link",
-    "studio_is_enable_record_hdr",
-    "ve_enable_record_hevc",
-];
-
-const FOTOK_UPLOAD_QUALITY_INT_KEYS: &[&str] =
-    &["enable_4k_import", "studio_2k_4k_remus_video_res_value"];
 
 pub(in crate::smali_patcher) fn patch_fotok_ab_overrides(content: &str) -> TransformResult<'_> {
     if content.contains("Ldev/fotok/bridge/FoTokAbOverrides;") {
@@ -180,11 +108,7 @@ pub(in crate::smali_patcher) fn patch_fotok_ab_overrides(content: &str) -> Trans
     let mut patched = content.to_string();
     let mut total = 0;
 
-    for key in FOTOK_AB_BOOLEAN_KEYS
-        .iter()
-        .chain(FOTOK_CAMERA_BOOLEAN_KEYS.iter())
-        .chain(FOTOK_UPLOAD_QUALITY_BOOLEAN_KEYS.iter())
-    {
+    for key in FOTOK_AB_BOOLEAN_KEYS.iter() {
         if !patched.contains(key) {
             continue;
         }
@@ -202,11 +126,7 @@ pub(in crate::smali_patcher) fn patch_fotok_ab_overrides(content: &str) -> Trans
         total += count;
     }
 
-    for key in FOTOK_AB_INT_KEYS
-        .iter()
-        .chain(FOTOK_CAMERA_INT_KEYS.iter())
-        .chain(FOTOK_UPLOAD_QUALITY_INT_KEYS.iter())
-    {
+    for key in FOTOK_AB_INT_KEYS.iter() {
         if !patched.contains(key) {
             continue;
         }
@@ -287,16 +207,8 @@ pub(in crate::smali_patcher) fn patch_boolean_method_containing_key<'a>(
 
 pub(in crate::smali_patcher) fn contains_fotok_ab_key(content: &str) -> bool {
     static KEYS: LazyLock<AhoCorasick> = LazyLock::new(|| {
-        AhoCorasick::new(
-            FOTOK_AB_BOOLEAN_KEYS
-                .iter()
-                .chain(FOTOK_CAMERA_BOOLEAN_KEYS.iter())
-                .chain(FOTOK_UPLOAD_QUALITY_BOOLEAN_KEYS.iter())
-                .chain(FOTOK_AB_INT_KEYS.iter())
-                .chain(FOTOK_CAMERA_INT_KEYS.iter())
-                .chain(FOTOK_UPLOAD_QUALITY_INT_KEYS.iter()),
-        )
-        .expect("valid experiment keys")
+        AhoCorasick::new(FOTOK_AB_BOOLEAN_KEYS.iter().chain(FOTOK_AB_INT_KEYS.iter()))
+            .expect("valid experiment keys")
     });
     KEYS.is_match(content)
 }
@@ -325,12 +237,6 @@ const FOTOK_SAME_REGISTER_INT_BRIDGES: &[(&str, &str)] = &[
 
 fn same_register_bridge_method(key: &str, value_type: &str) -> Option<&'static str> {
     match value_type {
-        "Z" if FOTOK_UPLOAD_QUALITY_BOOLEAN_KEYS.contains(&key) => {
-            Some("uploadQualityBooleanValue(Z)Z")
-        }
-        "I" if FOTOK_UPLOAD_QUALITY_INT_KEYS.contains(&key) => {
-            Some("uploadQualityIntegerValue(I)I")
-        }
         "I" => FOTOK_SAME_REGISTER_INT_BRIDGES
             .iter()
             .find(|(bridge_key, _)| *bridge_key == key)

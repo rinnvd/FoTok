@@ -128,14 +128,6 @@
 
     if-nez v1, :show_smart
 
-    const-string v1, "fonts"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :show_fonts
-
     const-string v1, "colors"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -225,13 +217,6 @@
 
     goto :set_content
 
-    :show_fonts
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokFontUi;->fontsPage(Landroid/app/Activity;)Landroid/view/View;
-
-    move-result-object v0
-
-    goto :set_content
-
     :show_colors
     invoke-static {p0}, Ldev/fotok/bridge/FoTokColorUi;->colorPage(Landroid/app/Activity;)Landroid/view/View;
 
@@ -268,32 +253,5 @@
     :set_content
     invoke-virtual {p0, v0}, Ldev/fotok/bridge/FoTokSettingsActivity;->setContentView(Landroid/view/View;)V
 
-    return-void
-.end method
-
-.method protected onActivityResult(IILandroid/content/Intent;)V
-    .registers 6
-
-    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
-
-    const/16 v0, 0x10de
-
-    if-ne p1, v0, :done
-
-    invoke-static {p0, p2, p3}, Ldev/fotok/bridge/FoTokFont;->saveFromResult(Landroid/app/Activity;ILandroid/content/Intent;)Z
-
-    move-result v0
-
-    if-eqz v0, :done
-
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokFontUi;->fontsPage(Landroid/app/Activity;)Landroid/view/View;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Ldev/fotok/bridge/FoTokSettingsActivity;->setContentView(Landroid/view/View;)V
-
-    goto :done
-
-    :done
     return-void
 .end method

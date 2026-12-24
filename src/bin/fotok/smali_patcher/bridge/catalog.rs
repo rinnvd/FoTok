@@ -472,22 +472,6 @@ const FOTOK_FONT_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFont.smali"
 ));
-const FOTOK_FONT_PICK_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontPickClick.smali"
-));
-const FOTOK_FONT_DOWNLOAD_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontDownloadClick.smali"
-));
-const FOTOK_FONT_DOWNLOAD_RUNNABLE_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontDownloadRunnable.smali"
-));
-const FOTOK_FONT_RESET_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontResetClick.smali"
-));
 const FOTOK_RESTART_CLICK_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/settings/FoTokRestartClick.smali"
@@ -575,14 +559,6 @@ const FOTOK_PLAYBACK_SMALI: &str = include_str!(concat!(
 const FOTOK_EXTERNAL_BROWSER_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/privacy/FoTokExternalBrowser.smali"
-));
-const FOTOK_AB_CUSTOM_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/experiments/FoTokAbCustomClick.smali"
-));
-const FOTOK_AB_CUSTOM_SAVE_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/experiments/FoTokAbCustomSaveClick.smali"
 ));
 const FOTOK_REGION_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -888,10 +864,6 @@ const FOTOK_HTTP_OUTPUT_STREAM_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/diagnostics/FoTokHttpOutputStream.smali"
 ));
-const FOTOK_FONT_MENU_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontMenuClick.smali"
-));
 const FOTOK_ACCENT_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/appearance/colors/FoTokAccent.smali"
@@ -927,26 +899,6 @@ const FOTOK_COLOR_UI_SMALI: &str = include_str!(concat!(
 const FOTOK_DYNAMIC_COLORS_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/appearance/colors/FoTokDynamicColors.smali"
-));
-const FOTOK_FONT_PREVIEW_ROW_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontPreviewRow.smali"
-));
-const FOTOK_FONT_CUSTOM_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontCustomClick.smali"
-));
-const FOTOK_FONT_DELETE_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontDeleteClick.smali"
-));
-const FOTOK_SYSTEM_FONT_CLICK_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokSystemFontClick.smali"
-));
-const FOTOK_FONT_UI_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/appearance/fonts/FoTokFontUi.smali"
 ));
 const FOTOK_UI_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -1206,22 +1158,6 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
             "../../../../../android/smali/dev/fotok/bridge/appearance/FoTokBrightness.smali"
         ),
     ),
-    ("FoTokFontMenuClick.smali", FOTOK_FONT_MENU_CLICK_SMALI),
-    ("FoTokFontPreviewRow.smali", FOTOK_FONT_PREVIEW_ROW_SMALI),
-    ("FoTokSystemFontClick.smali", FOTOK_SYSTEM_FONT_CLICK_SMALI),
-    ("FoTokFontCustomClick.smali", FOTOK_FONT_CUSTOM_CLICK_SMALI),
-    ("FoTokFontDeleteClick.smali", FOTOK_FONT_DELETE_CLICK_SMALI),
-    ("FoTokFontUi.smali", FOTOK_FONT_UI_SMALI),
-    ("FoTokFontPickClick.smali", FOTOK_FONT_PICK_CLICK_SMALI),
-    (
-        "FoTokFontDownloadClick.smali",
-        FOTOK_FONT_DOWNLOAD_CLICK_SMALI,
-    ),
-    (
-        "FoTokFontDownloadRunnable.smali",
-        FOTOK_FONT_DOWNLOAD_RUNNABLE_SMALI,
-    ),
-    ("FoTokFontResetClick.smali", FOTOK_FONT_RESET_CLICK_SMALI),
     ("FoTokRestartClick.smali", FOTOK_RESTART_CLICK_SMALI),
     (
         "FoTokFontToastRunnable.smali",
@@ -1277,11 +1213,6 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
     (
         "FoTokShareLinks.smali",
         include_str!("../../../../../android/smali/dev/fotok/bridge/privacy/FoTokShareLinks.smali"),
-    ),
-    ("FoTokAbCustomClick.smali", FOTOK_AB_CUSTOM_CLICK_SMALI),
-    (
-        "FoTokAbCustomSaveClick.smali",
-        FOTOK_AB_CUSTOM_SAVE_CLICK_SMALI,
     ),
     ("FoTokRegion.smali", FOTOK_REGION_SMALI),
     (
@@ -1517,6 +1448,18 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
 ];
 
 pub(in crate::smali_patcher) const OBSOLETE_BRIDGE_SMALI_FILES: &[&str] = &[
+    "FoTokAbCustomClick.smali",
+    "FoTokAbCustomSaveClick.smali",
+    "FoTokFontCustomClick.smali",
+    "FoTokFontDeleteClick.smali",
+    "FoTokFontDownloadClick.smali",
+    "FoTokFontDownloadRunnable.smali",
+    "FoTokFontMenuClick.smali",
+    "FoTokFontPickClick.smali",
+    "FoTokFontPreviewRow.smali",
+    "FoTokFontResetClick.smali",
+    "FoTokFontUi.smali",
+    "FoTokSystemFontClick.smali",
     "FoTokRssFetchCallable.smali",
     "FoTokRssOpenNetHostnameVerifier.smali",
     "FoTokFinishClick.smali",

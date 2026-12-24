@@ -8,26 +8,18 @@ use serde::{Deserialize, Deserializer};
 const CATALOG_JSON: &str =
     include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/catalog.json"));
 const ENGLISH_JSON: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/en.json"));
+const INDONESIAN_JSON: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/id.json"));
+const SOURCE_JSON: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/source.json"));
 const LANGUAGE_TABLES_MARKER: &str = "    # __FOTOK_LANGUAGE_TABLES__";
 const LOCALIZATION_SCHEMA_VERSION: u32 = 2;
 const MAX_TABLE_ROWS: usize = i16::MAX as usize;
-const PRE_REFORM_RUSSIAN_JSON: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/locales/ru-petr1708.json"
-));
-const RUSSIAN_JSON: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/ru.json"));
-const SIMPLIFIED_CHINESE_JSON: &str =
-    include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/zh-Hans.json"));
-const UKRAINIAN_JSON: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/locales/uk.json"));
 
 #[derive(Debug)]
 struct LocalizationCatalog {
     index: LocalizationIndex,
     english: LocaleCatalog,
-    pre_reform_russian: LocaleCatalog,
-    russian: LocaleCatalog,
-    simplified_chinese: LocaleCatalog,
-    ukrainian: LocaleCatalog,
+    indonesian: LocaleCatalog,
+    source: LocaleCatalog,
 }
 
 #[derive(Debug, Deserialize)]
@@ -74,13 +66,8 @@ fn parse_catalog() -> Result<LocalizationCatalog> {
     Ok(LocalizationCatalog {
         index: serde_json::from_str(CATALOG_JSON).context("parse locales/catalog.json")?,
         english: parse_locale_catalog("locales/en.json", ENGLISH_JSON)?,
-        pre_reform_russian: parse_locale_catalog(
-            "locales/ru-petr1708.json",
-            PRE_REFORM_RUSSIAN_JSON,
-        )?,
-        russian: parse_locale_catalog("locales/ru.json", RUSSIAN_JSON)?,
-        simplified_chinese: parse_locale_catalog("locales/zh-Hans.json", SIMPLIFIED_CHINESE_JSON)?,
-        ukrainian: parse_locale_catalog("locales/uk.json", UKRAINIAN_JSON)?,
+        indonesian: parse_locale_catalog("locales/id.json", INDONESIAN_JSON)?,
+        source: parse_locale_catalog("locales/source.json", SOURCE_JSON)?,
     })
 }
 
@@ -91,6 +78,8 @@ fn parse_locale_catalog(path: &str, source: &str) -> Result<LocaleCatalog> {
 impl LocalizationCatalog {
     fn validate(&self) -> Result<()> {
         self.index.validate()?;
+        self.source.validate("locales/source.json", "source")?;
+        validate_source_ids(&self.index, &self.source.translations)?;
         for (path, expected_locale, catalog) in self.locale_catalogs() {
             catalog.validate(path, expected_locale)?;
             validate_matching_ids(&self.index, path, &catalog.translations)?;
@@ -98,17 +87,10 @@ impl LocalizationCatalog {
         Ok(())
     }
 
-    fn locale_catalogs(&self) -> [(&'static str, &'static str, &LocaleCatalog); 5] {
+    fn locale_catalogs(&self) -> [(&'static str, &'static str, &LocaleCatalog); 2] {
         [
-            ("locales/ru.json", "ru", &self.russian),
-            (
-                "locales/ru-petr1708.json",
-                "ru-petr1708",
-                &self.pre_reform_russian,
-            ),
             ("locales/en.json", "en", &self.english),
-            ("locales/uk.json", "uk", &self.ukrainian),
-            ("locales/zh-Hans.json", "zh-Hans", &self.simplified_chinese),
+            ("locales/id.json", "id", &self.indonesian),
         ]
     }
 
@@ -119,26 +101,18 @@ impl LocalizationCatalog {
             "ENGLISH_TEXT",
             self.index.russian_source.iter().map(|translation_id| {
                 [
-                    self.russian
+                    self.source
                         .translations
                         .get(translation_id)
-                        .expect("validated Russian translation"),
+                        .expect("validated Russian source"),
                     self.english
                         .translations
                         .get(translation_id)
                         .expect("validated English translation"),
-                    self.ukrainian
+                    self.indonesian
                         .translations
                         .get(translation_id)
-                        .expect("validated Ukrainian translation"),
-                    self.simplified_chinese
-                        .translations
-                        .get(translation_id)
-                        .expect("validated Simplified Chinese translation"),
-                    self.pre_reform_russian
-                        .translations
-                        .get(translation_id)
-                        .expect("validated pre-reform Russian translation"),
+                        .expect("validated Indonesian translation"),
                 ]
             }),
         );
@@ -151,23 +125,11 @@ impl LocalizationCatalog {
                     self.english
                         .translations
                         .get(translation_id)
-                        .expect("validated English translation"),
-                    self.russian
+                        .expect("validated English source"),
+                    self.indonesian
                         .translations
                         .get(translation_id)
-                        .expect("validated Russian translation"),
-                    self.ukrainian
-                        .translations
-                        .get(translation_id)
-                        .expect("validated Ukrainian translation"),
-                    self.simplified_chinese
-                        .translations
-                        .get(translation_id)
-                        .expect("validated Simplified Chinese translation"),
-                    self.pre_reform_russian
-                        .translations
-                        .get(translation_id)
-                        .expect("validated pre-reform Russian translation"),
+                        .expect("validated Indonesian translation"),
                 ]
             }),
         );
@@ -309,6 +271,22 @@ fn validate_translation_ids(table_name: &str, translation_ids: &[String]) -> Res
     Ok(())
 }
 
+fn validate_source_ids(index: &LocalizationIndex, translations: &TranslationMap) -> Result<()> {
+    ensure!(
+        translations.len() == index.russian_source.len(),
+        "locales/source.json has {} entries; locales/catalog.json declares {} russian_source IDs",
+        translations.len(),
+        index.russian_source.len()
+    );
+    for translation_id in &index.russian_source {
+        ensure!(
+            translations.get(translation_id).is_some(),
+            "locales/source.json is missing source ID {translation_id:?}"
+        );
+    }
+    Ok(())
+}
+
 fn validate_matching_ids(
     index: &LocalizationIndex,
     path: &str,
@@ -343,10 +321,10 @@ fn is_valid_translation_id(translation_id: &str) -> bool {
         })
 }
 
-fn render_table<'a>(
+fn render_table<'a, const N: usize>(
     output: &mut String,
     field_name: &str,
-    rows: impl ExactSizeIterator<Item = [&'a str; 5]>,
+    rows: impl ExactSizeIterator<Item = [&'a str; N]>,
 ) {
     writeln!(output, "    const/16 v0, {:#x}\n", rows.len())
         .expect("write localization table size");
@@ -362,7 +340,15 @@ fn render_table<'a>(
             )
             .expect("write localized string");
         }
-        output.push_str("    filled-new-array {v1, v2, v3, v4, v5}, [Ljava/lang/String;\n\n");
+        let registers = (1..=N)
+            .map(|index| format!("v{index}"))
+            .collect::<Vec<_>>()
+            .join(", ");
+        writeln!(
+            output,
+            "    filled-new-array {{{registers}}}, [Ljava/lang/String;\n"
+        )
+        .expect("write localized array");
         output.push_str("    move-result-object v1\n\n");
         writeln!(output, "    const/16 v6, {row_index:#x}\n")
             .expect("write localization row index");
@@ -409,11 +395,11 @@ mod tests {
 
         catalog.validate().expect("validate localization catalogs");
 
-        assert_eq!(catalog.index.russian_source.len(), 283);
-        assert_eq!(catalog.index.english_source.len(), 19);
-        assert_eq!(catalog.index.unique_id_count(), 300);
+        assert_eq!(catalog.index.russian_source.len(), 271);
+        assert_eq!(catalog.index.english_source.len(), 7);
+        assert_eq!(catalog.index.unique_id_count(), 276);
         assert_eq!(
-            catalog.russian.translations.get("news.fotok"),
+            catalog.source.translations.get("news.fotok"),
             Some("Новости FoTok")
         );
         assert_eq!(
@@ -421,8 +407,19 @@ mod tests {
             Some("FoTok news")
         );
         assert_eq!(
-            catalog.pre_reform_russian.translations.get("news.fotok"),
-            Some("Вѣсти FoTok")
+            catalog.indonesian.translations.get("beta.presets.title"),
+            Some("Preset FoTok")
+        );
+        assert_eq!(
+            catalog
+                .indonesian
+                .translations
+                .get("playback.speed_3x.title"),
+            Some("Kecepatan video 3×*")
+        );
+        assert_eq!(
+            catalog.indonesian.translations.get("language.automatic"),
+            Some("Otomatis")
         );
     }
 
@@ -453,7 +450,7 @@ mod tests {
     fn renderer_injects_both_translation_tables() {
         let template = concat!(
             ".method static constructor <clinit>()V\n",
-            "    .registers 6\n\n",
+            "    .registers 8\n\n",
             "    # __FOTOK_LANGUAGE_TABLES__\n\n",
             "    return-void\n",
             ".end method\n"
@@ -469,7 +466,9 @@ mod tests {
         );
         assert!(rendered.contains(&format!("const/16 v0, 0x{:x}", index.russian_source.len())));
         assert!(rendered.contains(&format!("const/16 v0, 0x{:x}", index.english_source.len())));
-        assert!(rendered.contains("filled-new-array {v1, v2, v3, v4, v5}, [Ljava/lang/String;"));
+        assert!(rendered.contains("filled-new-array {v1, v2, v3}, [Ljava/lang/String;"));
+        assert!(rendered.contains("filled-new-array {v1, v2}, [Ljava/lang/String;"));
+        assert!(!rendered.contains("filled-new-array {v1, v2, v3, v4"));
         assert!(rendered.contains("->ENGLISH_TEXT:[[Ljava/lang/String;"));
         assert!(rendered.contains("->RUSSIAN_TEXT:[[Ljava/lang/String;"));
     }

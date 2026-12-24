@@ -712,22 +712,6 @@
 
     invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {p0, v9, v0}, Ldev/fotok/bridge/FoTokSectionUi;->addDivider(Landroid/content/Context;Landroid/widget/LinearLayout;Z)V
-
-    new-instance v4, Ldev/fotok/bridge/FoTokFontMenuClick;
-
-    invoke-direct {v4, p0}, Ldev/fotok/bridge/FoTokFontMenuClick;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "Шрифты"
-
-    const-string v3, "Выбрать или загрузить шрифт"
-
-    invoke-static {p0, v2, v3, v4, v0}, Ldev/fotok/bridge/FoTokUi;->actionRow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;Z)Landroid/view/View;
-
-    move-result-object v10
-
-    invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-object v7

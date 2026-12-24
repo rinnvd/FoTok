@@ -3482,13 +3482,13 @@ Ldev/fotok/bridge/FoTokNativeJsonActions; appendMessageAction",
         let broken = remove_apk_entry_marker(
             valid_base_apk(),
             "classes3.dex",
-            b"Ldev/fotok/bridge/FoTokFontPreviewRow;",
+            b"Ldev/fotok/bridge/FoTokFont;",
         );
         let dir = tempfile::tempdir().unwrap();
         let apk = dir.path().join("app.apk");
         fs::write(&apk, broken).unwrap();
         let error = verify_build(request(apk)).unwrap_err();
-        assert!(format!("{error:#}").contains("missing Ldev/fotok/bridge/FoTokFontPreviewRow;"));
+        assert!(format!("{error:#}").contains("missing Ldev/fotok/bridge/FoTokFont;"));
     }
 
     fn valid_base_apk() -> Vec<u8> {

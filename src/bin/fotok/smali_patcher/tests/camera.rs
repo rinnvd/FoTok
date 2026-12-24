@@ -26,7 +26,7 @@ fn camera_type_hook_preserves_stock_return_and_is_idempotent() {
 }
 
 #[test]
-fn camera_ab_keys_are_patchable() {
+fn camera_ab_keys_are_not_rewritten_into_overrides() {
     for key in [
         "ve_is_in_camera2_blocklist",
         "ve_enable_camera_api2_detect",
@@ -36,8 +36,8 @@ fn camera_ab_keys_are_patchable() {
         "ve_camera_type",
     ] {
         assert!(
-            contains_fotok_ab_key(&format!(r#"const-string v0, "{key}""#)),
-            "camera A/B transform must recognize {key}"
+            !contains_fotok_ab_key(&format!(r#"const-string v0, "{key}""#)),
+            "camera A/B key {key} must stay on the stock path"
         );
     }
 }

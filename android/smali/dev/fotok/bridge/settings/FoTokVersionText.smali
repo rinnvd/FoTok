@@ -72,8 +72,6 @@
 .method public static setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
     .registers 6
 
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokFont;->apply(Landroid/widget/TextView;)V
-
     invoke-static {p1}, Ldev/fotok/bridge/FoTokVersionText;->appendIfTikTokVersion(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
     move-result-object v0

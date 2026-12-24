@@ -47,8 +47,10 @@ fn comment_time_menu_exposes_presets_and_localized_custom_template() {
     assert!(comment_time.contains("Дата · 27.07.2026"));
     assert!(comment_time.contains("Свой шаблон"));
     assert!(comment_time.contains("{date} {ago}"));
-    assert!(comment_time.contains("const-string v2, \"год\""));
+    assert!(comment_time.contains("const-string v2, \"j\""));
     assert!(comment_time.contains("const-string v3, \"天\""));
+    assert!(comment_time.contains("Waktu komentar"));
+    assert!(comment_time.contains("Templat kustom"));
 
     let section_ui = include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -739,19 +741,19 @@ fn patch_dir_writes_fotok_language_controls() {
         fs::read_to_string(bridge_dir.join("FoTokLanguage.smali")).expect("read language bridge");
     assert!(language.contains("fotok.ui.language"));
     assert!(language.contains(r#""auto""#));
-    assert!(language.contains(r#""ru""#));
     assert!(language.contains(r#""en""#));
-    assert!(language.contains(r#""uk""#));
-    assert!(language.contains(r#""zh-Hans""#));
-    assert!(language.contains(r#""ru-petr1708""#));
-    assert!(language.contains(r#"\u0412\u0463\u0441\u0442\u0438 FoTok"#));
-    assert!(language.contains(
-        r#"\u0418\u0437\u0432\u043e\u043b\u044c\u0442\u0435 \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f"#
-    ));
+    assert!(language.contains(r#""id""#));
+    assert!(!language.contains(r#""ru""#));
+    assert!(!language.contains(r#""uk""#));
+    assert!(!language.contains(r#""zh-Hans""#));
+    assert!(!language.contains(r#""ru-petr1708""#));
+    assert!(language.contains(r#""English""#));
+    assert!(language.contains(r#""Bahasa Indonesia""#));
+    assert!(language.contains("Otomatis"));
     assert!(!language.contains("->preReform("));
-    assert!(language.contains(r#"\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"#));
-    assert!(language.contains(r#"\u7b80\u4f53\u4e2d\u6587"#));
-    assert!(language.contains("Upload 2K/4K High Quality"));
+    assert!(!language.contains(r#"\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"#));
+    assert!(!language.contains(r#"\u7b80\u4f53\u4e2d\u6587"#));
+    assert!(!language.contains("Upload 2K/4K High Quality"));
     assert!(language.contains("Sticker ID"));
     assert!(language.contains("Numeric sticker ID used by auto streak"));
     assert!(language.contains("Thanks for the Auto streak renew and video quality picker ideas."));
@@ -789,9 +791,7 @@ fn patch_dir_writes_fotok_language_controls() {
     assert!(language.contains(".method public static text(Ljava/lang/String;)Ljava/lang/String;"));
     assert!(language.contains("Filters, streaks, and voice comments"));
     assert!(language.contains("Statuses, views, and deleted messages"));
-    assert!(language.contains(
-        r#"\u041c\u0430\u043a\u0441\u0438\u043c\u0443\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430 HDR/HEVC"#
-    ));
+    assert!(!language.contains("HDR/HEVC"));
     assert!(language.contains("Landroid/os/LocaleList;->get(I)Ljava/util/Locale;"));
     assert!(language.contains("Landroid/content/res/Configuration;->locale:Ljava/util/Locale;"));
     assert!(!language.contains("Ljava/util/Locale;->setDefault"));
@@ -890,8 +890,6 @@ fn patch_dir_writes_fotok_language_controls() {
         ("FoTokCreditsClick.smali", 2),
         ("FoTokDeviceInfoClick.smali", 7),
         ("FoTokSmartClick.smali", 3),
-        ("FoTokFontCustomClick.smali", 3),
-        ("FoTokAbCustomClick.smali", 3),
         ("FoTokRssUiClick.smali", 9),
     ] {
         let dialog =
@@ -1493,10 +1491,17 @@ fn patch_dir_writes_fotok_font_controls() {
     patch_dir(&dir).expect("patch temp smali dir");
 
     assert!(bridge_dir.join("FoTokFont.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontPickClick.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontDownloadClick.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontDownloadRunnable.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontResetClick.smali").is_file());
+    for obsolete in [
+        "FoTokFontPickClick.smali",
+        "FoTokFontDownloadClick.smali",
+        "FoTokFontDownloadRunnable.smali",
+        "FoTokFontResetClick.smali",
+    ] {
+        assert!(
+            !bridge_dir.join(obsolete).exists(),
+            "{obsolete} must not be emitted"
+        );
+    }
     assert!(bridge_dir.join("FoTokRestartClick.smali").is_file());
     let restart = fs::read_to_string(bridge_dir.join("FoTokRestartClick.smali"))
         .expect("read restart click smali");
@@ -1508,10 +1513,17 @@ fn patch_dir_writes_fotok_font_controls() {
     assert!(restart.contains("Landroid/os/Process;->killProcess(I)V"));
     assert!(restart.contains("Не удалось перезапустить TikTok"));
     assert!(!restart.contains("Запусти его снова"));
-    assert!(bridge_dir.join("FoTokFontMenuClick.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontPreviewRow.smali").is_file());
-    assert!(bridge_dir.join("FoTokSystemFontClick.smali").is_file());
-    assert!(bridge_dir.join("FoTokFontUi.smali").is_file());
+    for obsolete in [
+        "FoTokFontMenuClick.smali",
+        "FoTokFontPreviewRow.smali",
+        "FoTokSystemFontClick.smali",
+        "FoTokFontUi.smali",
+    ] {
+        assert!(
+            !bridge_dir.join(obsolete).exists(),
+            "{obsolete} must not be emitted"
+        );
+    }
     assert!(bridge_dir.join("FoTokSmartMenuClick.smali").is_file());
     assert!(bridge_dir.join("FoTokSmartUi.smali").is_file());
     assert!(bridge_dir.join("FoTokBetaFlagsClick.smali").is_file());
@@ -1525,8 +1537,12 @@ fn patch_dir_writes_fotok_font_controls() {
     assert!(bridge_dir.join("FoTokIconPackClick.smali").is_file());
     assert!(bridge_dir.join("FoTokIconPackOpenClick.smali").is_file());
     assert!(bridge_dir.join("FoTokIconPackUi.smali").is_file());
-    assert!(bridge_dir.join("FoTokAbCustomClick.smali").is_file());
-    assert!(bridge_dir.join("FoTokAbCustomSaveClick.smali").is_file());
+    for obsolete in ["FoTokAbCustomClick.smali", "FoTokAbCustomSaveClick.smali"] {
+        assert!(
+            !bridge_dir.join(obsolete).exists(),
+            "{obsolete} must not be emitted"
+        );
+    }
     assert!(bridge_dir.join("FoTokFakeStreakClick.smali").is_file());
     let fake_streak = fs::read_to_string(bridge_dir.join("FoTokFakeStreakClick.smali"))
         .expect("read fake streak bridge");
@@ -1535,7 +1551,8 @@ fn patch_dir_writes_fotok_font_controls() {
 
     let ui = fs::read_to_string(bridge_dir.join("FoTokSectionUi.smali"))
         .expect("read active settings UI");
-    assert!(ui.contains("Шрифты"));
+    assert!(!ui.contains("Шрифты"));
+    assert!(!ui.contains("FoTokFontMenuClick"));
     assert!(!ui.contains("fotok.rss.enabled"));
     assert!(!ui.contains("fotok.view_inspector"));
     assert!(ui.contains("Цвета интерфейса и лайков"));
@@ -1550,7 +1567,6 @@ fn patch_dir_writes_fotok_font_controls() {
     assert!(ui.contains("Модель, Android и версии приложения"));
     assert_eq!(ui.matches("Beta").count(), 1);
     assert!(!ui.contains("Хуки JSON"));
-    assert!(ui.contains("FoTokFontMenuClick;-><init>(Landroid/content/Context;)V"));
     assert!(ui.contains("FoTokRestartClick;-><init>(Landroid/content/Context;)V"));
     let news_position = ui.find("FoTokNewsClick").expect("FoTok news row");
     let logs_position = ui.find("FoTokOpenLogsClick").expect("logs row");
@@ -1611,27 +1627,30 @@ fn patch_dir_writes_fotok_font_controls() {
         .expect("read beta flags UI smali");
     assert!(!beta_flags_ui.contains("HTTP/WS logcat"));
     assert!(!beta_flags_ui.contains("fotok.http_log.enabled"));
-    assert!(beta_flags_ui.contains("fotok.ab."));
     assert!(beta_flags_ui.contains("FoTok presets"));
     assert!(beta_flags_ui.contains("addNewThemeToggle"));
+    assert!(beta_flags_ui.contains("addNewProfileToggle"));
+    assert!(beta_flags_ui.contains("addProfileBannerToggle"));
     assert!(beta_flags_ui.contains("fotok.quick.new_theme"));
+    assert!(beta_flags_ui.contains("fotok.quick.new_profile"));
+    assert!(beta_flags_ui.contains("fotok.quick.profile_banner"));
     assert!(beta_flags_ui.contains("Новая тема TikTok*"));
     assert!(beta_flags_ui.contains("Навигация, диалоги, профиль, комментарии и входящие"));
+    assert!(!beta_flags_ui.contains("fotok.ab."));
     assert!(!beta_flags_ui.contains("fotok.quick.voice_comments"));
     assert!(!beta_flags_ui.contains("fotok.quick.video_3x_speed"));
     assert!(!beta_flags_ui.contains("fotok.quick.fyp_auto_scroll"));
     assert!(!beta_flags_ui.contains("fotok.quick.background_play"));
     assert!(!beta_flags_ui.contains("fotok.quick.auto_translate"));
-    assert!(beta_flags_ui.contains("fotok.quick.upload_quality"));
-    assert!(beta_flags_ui.contains("Upload 2K/4K High Quality"));
-    assert!(beta_flags_ui.contains("TikTok may still re-encode"));
-    assert!(beta_flags_ui.contains("Custom boolean flags"));
-    assert!(beta_flags_ui.contains("FoTokAbCustomClick"));
-    assert!(beta_flags_ui.contains("enable_high_quality_video"));
-    assert!(beta_flags_ui.contains("studio_editor_pro_add_magic_tab_in_pugc"));
-    assert!(beta_flags_ui.contains("ec_sv_ai_dubbing_enable"));
-    assert!(beta_flags_ui.contains("enable_t_im_chat_everyone"));
-    assert!(beta_flags_ui.contains("mini_drama_innerfeed_video_play_enable"));
+    assert!(!beta_flags_ui.contains("fotok.quick.upload_quality"));
+    assert!(!beta_flags_ui.contains("Upload 2K/4K High Quality"));
+    assert!(!beta_flags_ui.contains("Custom boolean flags"));
+    assert!(!beta_flags_ui.contains("FoTokAbCustomClick"));
+    assert!(!beta_flags_ui.contains("enable_high_quality_video"));
+    assert!(!beta_flags_ui.contains("studio_editor_pro_add_magic_tab_in_pugc"));
+    assert!(!beta_flags_ui.contains("ec_sv_ai_dubbing_enable"));
+    assert!(!beta_flags_ui.contains("enable_t_im_chat_everyone"));
+    assert!(!beta_flags_ui.contains("mini_drama_innerfeed_video_play_enable"));
     assert!(!beta_flags_ui.contains("FoTokIconPackOpenClick"));
     assert!(!beta_flags_ui.contains("Material Symbols, Simple Icons"));
     assert!(!beta_flags_ui.contains("Solar Icons"));
@@ -1644,10 +1663,14 @@ fn patch_dir_writes_fotok_font_controls() {
     let new_theme_position = beta_flags_ui
         .find("FoTokBetaFlagsUi;->addNewThemeToggle")
         .expect("new-theme preset row");
-    let custom_overrides_position = beta_flags_ui
-        .find(r#"const-string v6, "Custom overrides""#)
-        .expect("custom overrides card");
-    assert!(new_theme_position < custom_overrides_position);
+    let profile_position = beta_flags_ui
+        .find("FoTokBetaFlagsUi;->addNewProfileToggle")
+        .expect("profile preset row");
+    let banner_position = beta_flags_ui
+        .find("FoTokBetaFlagsUi;->addProfileBannerToggle")
+        .expect("banner preset row");
+    assert!(new_theme_position < profile_position);
+    assert!(profile_position < banner_position);
 
     let news_click =
         fs::read_to_string(bridge_dir.join("FoTokNewsClick.smali")).expect("read FoTok news click");
@@ -1682,16 +1705,18 @@ fn patch_dir_writes_fotok_font_controls() {
     assert!(ws_logger.contains("payload_b64="));
     let ab_overrides = fs::read_to_string(bridge_dir.join("FoTokAbOverrides.smali"))
         .expect("read AB overrides smali");
-    assert!(ab_overrides.contains("fotok.ab.custom.boolean"));
+    assert!(!ab_overrides.contains("fotok.ab.custom.boolean"));
     assert!(ab_overrides.contains("enable_ecommerce_card"));
     assert!(ab_overrides.contains("ec_fyp_register_no_limit"));
     assert!(ab_overrides.contains("dm_customize_message_bubble"));
     assert!(ab_overrides.contains("studio_publish_hashtag_max_limit"));
-    assert!(ab_overrides.contains("fotok.quick.upload_quality"));
-    assert!(ab_overrides.contains("isUploadQualityBooleanKey"));
-    assert!(ab_overrides.contains("isUploadQualityIntegerKey"));
-    assert!(ab_overrides.contains("uploadQualityBooleanValue(Z)Z"));
-    assert!(ab_overrides.contains("uploadQualityIntegerValue(I)I"));
+    assert!(!ab_overrides.contains("fotok.quick.upload_quality"));
+    assert!(!ab_overrides.contains("isUploadQualityBooleanKey"));
+    assert!(!ab_overrides.contains("isUploadQualityIntegerKey"));
+    assert!(!ab_overrides.contains("uploadQualityBooleanValue(Z)Z"));
+    assert!(!ab_overrides.contains("uploadQualityIntegerValue(I)I"));
+    assert!(!ab_overrides.contains("camera2BooleanValue"));
+    assert!(ab_overrides.contains(".method public static camera2Enabled()Z\n    .registers 1\n\n    const/4 v0, 0x1\n\n    return v0\n.end method"));
     let boolean_value_method = ab_overrides
         .split_once(".method public static booleanValue(Ljava/lang/String;Z)Z")
         .and_then(|(_, content)| content.split_once(".end method"))
@@ -1796,13 +1821,7 @@ fn patch_dir_writes_fotok_font_controls() {
     assert!(int_value_method.contains(".registers 5"));
     assert!(int_value_method.contains("fotok.quick.new_theme"));
     assert!(int_value_method.contains("const/4 v2, 0x1"));
-    let new_theme_override_position = int_value_method
-        .find("newThemeIntegerValue")
-        .expect("new-theme override call");
-    let upload_quality_position = int_value_method
-        .find("isUploadQualityIntegerKey")
-        .expect("upload-quality override call");
-    assert!(new_theme_override_position < upload_quality_position);
+    assert!(int_value_method.contains("newThemeIntegerValue"));
     for quality_key in [
         "enable_high_quality_video",
         "enable_4k_import",
@@ -1815,8 +1834,8 @@ fn patch_dir_writes_fotok_font_controls() {
         "ve_enable_record_hevc",
     ] {
         assert!(
-            ab_overrides.contains(quality_key),
-            "upload-quality preset must override {quality_key}"
+            !ab_overrides.contains(quality_key),
+            "upload-quality key {quality_key} must be removed from FoTokAbOverrides"
         );
     }
 
@@ -1851,84 +1870,28 @@ fn patch_dir_writes_fotok_font_controls() {
             "method public constructor <init>(Landroid/content/Context;Landroid/widget/EditText;Landroid/widget/EditText;)V"
         ));
 
-    let font_ui =
-        fs::read_to_string(bridge_dir.join("FoTokFontUi.smali")).expect("read Font UI smali");
-    assert!(font_ui.contains("Загрузить свой шрифт"));
-    assert!(font_ui.contains("Сбросить шрифт"));
-    assert!(font_ui.contains("Свои шрифты"));
-    assert!(font_ui.contains("Системные шрифты"));
-    assert!(!font_ui.contains("Montserrat"));
-    assert!(!font_ui.contains("Noto Sans"));
-    assert!(!font_ui.contains("Poppins"));
-    assert!(!font_ui.contains("JetBrains Mono"));
-    assert!(font_ui.contains("FoTokFontPickClick;-><init>(Landroid/app/Activity;)V"));
-    assert!(font_ui.contains("FoTokFontResetClick;-><init>(Landroid/content/Context;)V"));
-    assert!(font_ui.contains("if-nez v6, :load_list"));
-    assert!(font_ui.contains("FoTokUi;->statusBarHeight(Landroid/content/Context;)I"));
-    assert!(
-        font_ui.contains("FoTokUi;->toolbarDivider(Landroid/content/Context;Z)Landroid/view/View;")
-    );
-    assert!(font_ui.contains("FoTokFontPreviewRow;->create("));
-    assert!(
-        font_ui.contains(
-            "FoTokSystemFontClick;-><init>(Landroid/content/Context;Ljava/lang/String;)V"
-        )
-    );
-
     let activity = fs::read_to_string(bridge_dir.join("FoTokSettingsActivity.smali"))
         .expect("read settings activity smali");
-    assert!(activity.contains("if-nez v1, :show_fonts"));
+    assert!(!activity.contains("show_fonts"));
+    assert!(!activity.contains("FoTokFontUi"));
     assert!(activity.contains("if-nez v1, :show_colors"));
     assert!(activity.contains("if-nez v0, :show_ab_flags"));
-    assert!(activity.contains("onActivityResult(IILandroid/content/Intent;)V"));
-    assert!(
-        activity.contains("FoTokFontUi;->fontsPage(Landroid/app/Activity;)Landroid/view/View;")
-    );
-    assert!(
-        activity.contains(
-            "FoTokFont;->saveFromResult(Landroid/app/Activity;ILandroid/content/Intent;)Z"
-        )
-    );
 
     let version_text = fs::read_to_string(bridge_dir.join("FoTokVersionText.smali"))
         .expect("read version text smali");
-    assert!(version_text.contains("FoTokFont;->apply(Landroid/widget/TextView;)V"));
+    assert!(!version_text.contains("FoTokFont;->apply"));
 
     let font =
         fs::read_to_string(bridge_dir.join("FoTokFont.smali")).expect("read font bridge smali");
-    assert!(font.contains("fotok.font_path"));
-    assert!(font.contains("createFromFile(Ljava/lang/String;)Landroid/graphics/Typeface;"));
+    assert!(
+        font.contains("method public static toast(Landroid/content/Context;Ljava/lang/String;)V")
+    );
+    assert!(!font.contains("fotok.font_path"));
+    assert!(!font.contains("createFromFile(Ljava/lang/String;)Landroid/graphics/Typeface;"));
+    assert!(!font.contains("FoTokFont;->apply"));
 
     let ui = fs::read_to_string(bridge_dir.join("FoTokUi.smali")).expect("read UI smali");
-    assert!(ui.contains("FoTokFont;->apply(Landroid/widget/TextView;)V"));
-
-    let custom_click = fs::read_to_string(bridge_dir.join("FoTokFontCustomClick.smali"))
-        .expect("read custom click smali");
-    assert!(custom_click.contains(
-        "method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V"
-    ));
-    assert!(custom_click.contains("method public onLongClick(Landroid/view/View;)Z"));
-    assert!(
-        custom_click.contains("FoTokFont;->savePath(Landroid/content/Context;Ljava/lang/String;)V")
-    );
-    assert!(
-        custom_click.contains(
-            "FoTokFontDeleteClick;-><init>(Landroid/content/Context;Ljava/lang/String;)V"
-        )
-    );
-
-    let system_click = fs::read_to_string(bridge_dir.join("FoTokSystemFontClick.smali"))
-        .expect("read system click smali");
-    assert!(
-        system_click.contains("FoTokFont;->savePath(Landroid/content/Context;Ljava/lang/String;)V")
-    );
-
-    let delete_click = fs::read_to_string(bridge_dir.join("FoTokFontDeleteClick.smali"))
-        .expect("read delete click smali");
-    assert!(delete_click.contains(
-        "method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V"
-    ));
-    assert!(delete_click.contains("Шрифт удален"));
+    assert!(!ui.contains("FoTokFont;->apply"));
 
     fs::remove_dir_all(&dir).expect("remove temp smali dir");
 }

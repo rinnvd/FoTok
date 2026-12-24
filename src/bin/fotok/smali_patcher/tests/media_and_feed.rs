@@ -1531,19 +1531,20 @@ fn patch_fotok_ab_overrides_wraps_boolean_and_int_getters() {
     let (patched, replacements) =
         patch_fotok_ab_overrides(smali).expect("patch AB getter overrides");
 
-    assert_eq!(replacements, 10);
+    assert_eq!(replacements, 7);
     assert_eq!(
         patched
             .matches("FoTokAbOverrides;->booleanValue(Ljava/lang/String;Z)Z")
             .count(),
-        7
+        6
     );
     assert_eq!(
         patched
             .matches("FoTokAbOverrides;->intValue(Ljava/lang/String;I)I")
             .count(),
-        3
+        1
     );
+    assert!(!patched.contains("uploadQuality"));
 }
 
 #[test]
@@ -1981,46 +1982,6 @@ fn patch_fotok_ab_overrides_skips_same_key_and_result_register() {
 
     assert_eq!(replacements, 0);
     assert!(!patched.contains("FoTokAbOverrides;->booleanValue(Ljava/lang/String;Z)Z"));
-}
-
-#[test]
-fn patch_fotok_ab_overrides_wraps_same_register_upload_quality_getters() {
-    let smali = r#".class public final LX/ABQualityWrapper;
-.super Ljava/lang/Object;
-
-.method public final qualityFlags()V
-    .registers 5
-
-    const-string v0, "studio_2k_4k_remus_video_res_enable"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, LX/Settings;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    const-string v0, "studio_2k_4k_remus_video_res_value"
-
-    const/4 v1, -0x1
-
-    invoke-static {v0, v1}, LX/Settings;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    return-void
-.end method
-"#;
-
-    let (patched, replacements) =
-        patch_fotok_ab_overrides(smali).expect("patch same-register upload-quality getters");
-
-    assert_eq!(replacements, 2);
-    assert!(patched.contains(
-        "invoke-static {v0}, Ldev/fotok/bridge/FoTokAbOverrides;->uploadQualityBooleanValue(Z)Z"
-    ));
-    assert!(patched.contains(
-        "invoke-static {v0}, Ldev/fotok/bridge/FoTokAbOverrides;->uploadQualityIntegerValue(I)I"
-    ));
 }
 
 #[test]

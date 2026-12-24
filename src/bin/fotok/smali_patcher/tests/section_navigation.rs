@@ -177,11 +177,7 @@ fn patch_dir_writes_section_navigation_and_grouped_settings() {
     assert!(downloads_page.contains("FoTokStickerFormatClick"));
 
     let appearance_page = smali_method(&section_ui, ".method public static appearancePage");
-    for listener in [
-        "FoTokIconPackOpenClick",
-        "FoTokColorMenuClick",
-        "FoTokFontMenuClick",
-    ] {
+    for listener in ["FoTokIconPackOpenClick", "FoTokColorMenuClick"] {
         assert!(
             appearance_page.contains(listener),
             "missing appearance listener: {listener}"

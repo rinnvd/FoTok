@@ -10,171 +10,11 @@
     return-void
 .end method
 
-.method private static customBooleanValue(Ljava/lang/String;)Ljava/lang/Boolean;
-    .registers 8
-
-    const/4 v0, 0x0
-
-    if-eqz p0, :done
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->prefs()Landroid/content/SharedPreferences;
-
-    move-result-object v1
-
-    if-eqz v1, :done
-
-    const-string v2, "fotok.enabled"
-
-    const/4 v3, 0x1
-
-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    if-eqz v2, :done
-
-    const-string v2, "fotok.ab.custom.boolean"
-
-    const-string v3, ""
-
-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :done
-
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-lez v2, :done
-
-    :try_start
-    new-instance v2, Ljava/util/Properties;
-
-    invoke-direct {v2}, Ljava/util/Properties;-><init>()V
-
-    new-instance v3, Ljava/io/StringReader;
-
-    invoke-direct {v3, v1}, Ljava/io/StringReader;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2, v3}, Ljava/util/Properties;->load(Ljava/io/Reader;)V
-
-    invoke-virtual {v2, p0}, Ljava/util/Properties;->getProperty(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :try_done
-
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "true"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :false_check
-
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    return-object v0
-
-    :false_check
-    const-string v2, "false"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :try_done
-
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    return-object v0
-
-    :try_done
-    :try_end
-    .catchall {:try_start .. :try_end} :catchall
-
-    goto :done
-
-    :catchall
-    move-exception v1
-
-    :done
-    return-object v0
-.end method
-
-.method private static abFlagEnabled(Ljava/lang/String;)Z
-    .registers 6
-
-    const/4 v0, 0x0
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->prefs()Landroid/content/SharedPreferences;
-
-    move-result-object v1
-
-    if-eqz v1, :done
-
-    const-string v2, "fotok.enabled"
-
-    const/4 v3, 0x1
-
-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    if-eqz v2, :done
-
-    const-string v2, "fotok.ab."
-
-    invoke-virtual {v2, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-interface {v1, p0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :done
-
-    invoke-interface {v1, p0, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    :done
-    return v0
-.end method
-
-.method public static uploadQualityBooleanValue(Z)Z
-    .registers 3
-
-    const-string v0, "fotok.quick.upload_quality"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAbOverrides;->isEnabled(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :done
-
-    const/4 p0, 0x1
-
-    :done
-    return p0
-.end method
-
 .method public static camera2Enabled()Z
-    .locals 2
+    .registers 1
 
-    const-string v0, "fotok.quick.camera2"
-    const/4 v1, 0x1
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAbOverrides;->isEnabled(Ljava/lang/String;Z)Z
-    move-result v0
+    const/4 v0, 0x1
+
     return v0
 .end method
 
@@ -183,80 +23,6 @@
 
     if-eqz p0, :done
 
-    const-string v0, "ve_is_in_camera2_blocklist"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :camera2_detect
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->camera2Enabled()Z
-    move-result v0
-    if-eqz v0, :done
-
-    const/4 p1, 0x0
-
-    return p1
-
-    :camera2_detect
-    const-string v0, "ve_enable_camera_api2_detect"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :camera60_record
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->camera2Enabled()Z
-    move-result v0
-    if-eqz v0, :done
-
-    const/4 p1, 0x1
-
-    return p1
-
-    :camera60_record
-    const-string v0, "avtools_enable_hd_record_resolution"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :camera60_true
-
-    const-string v0, "avtools_enable_hd_import_resolution"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :custom
-
-    :camera60_true
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->camera2Enabled()Z
-    move-result v0
-    if-eqz v0, :custom
-
-    const/4 p1, 0x1
-
-    return p1
-
-    :custom
-
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokAbOverrides;->customBooleanValue(Ljava/lang/String;)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    if-eqz v0, :profile_presets
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
-
-    return p1
-
-    :profile_presets
     invoke-static {p0}, Ldev/fotok/bridge/FoTokAbOverrides;->profileBooleanValue(Ljava/lang/String;)Ljava/lang/Boolean;
 
     move-result-object v0
@@ -312,34 +78,6 @@
     return p1
 
     :quick_flags
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokAbOverrides;->isUploadQualityBooleanKey(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :video_speed
-
-    const-string v0, "fotok.quick.upload_quality"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAbOverrides;->isEnabled(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :video_speed
-
-    const-string v0, "FoTokAB"
-
-    const-string v1, "boolean upload quality -> true"
-
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v0
-
-    const/4 p1, 0x1
-
-    return p1
-
     :video_speed
     const-string v0, "feed_support_3x_speed"
 
@@ -431,7 +169,7 @@
 
     move-result v0
 
-    if-eqz v0, :beta_flags
+    if-eqz v0, :done
 
     :auto_translate
     const-string v0, "fotok.quick.auto_translate"
@@ -442,7 +180,7 @@
 
     move-result v0
 
-    if-eqz v0, :beta_flags
+    if-eqz v0, :done
 
     const-string v0, "FoTokAB"
 
@@ -461,7 +199,7 @@
 
     move-result v0
 
-    if-eqz v0, :beta_flags
+    if-eqz v0, :done
 
     const-string v0, "fotok.quick.default_booleans"
 
@@ -471,20 +209,11 @@
 
     move-result v0
 
-    if-eqz v0, :beta_flags
+    if-eqz v0, :done
 
     const/4 p1, 0x1
 
     return p1
-
-    :beta_flags
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokAbOverrides;->abFlagEnabled(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :done
-
-    const/4 p1, 0x1
 
     :done
     return p1
@@ -838,25 +567,6 @@
     return-object v0
 .end method
 
-.method public static uploadQualityIntegerValue(I)I
-    .registers 3
-
-    const-string v0, "fotok.quick.upload_quality"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAbOverrides;->isEnabled(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :done
-
-    const/4 p0, 0x1
-
-    :done
-    return p0
-.end method
-
 .method private static newProfileEnabled()Z
     .registers 2
 
@@ -885,7 +595,6 @@
     return v0
 .end method
 
-# Style options of the left-aligned profile with the avatar on the right.
 .method private static isNewProfileBooleanKey(Ljava/lang/String;)Z
     .registers 3
 
@@ -990,8 +699,6 @@
     return-object v0
 .end method
 
-# Returns null to keep TikTok's value. The server picks the profile layout and
-# the banner data from these values, so an existing experiment group is kept.
 .method private static profileIntegerValue(Ljava/lang/String;I)Ljava/lang/Integer;
     .registers 5
 
@@ -1159,34 +866,6 @@
 
     if-eqz p0, :done
 
-    const-string v0, "ve_camera_fps_max"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :camera_type
-
-    # This is a hardware-dependent ceiling supplied by the recording pipeline.
-    return p1
-
-    :camera_type
-    const-string v0, "ve_camera_type"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :profile_presets
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->camera2Enabled()Z
-    move-result v0
-    if-eqz v0, :done
-    const/4 p1, 0x1
-
-    return p1
-
-    :profile_presets
     invoke-static {p0, p1}, Ldev/fotok/bridge/FoTokAbOverrides;->profileIntegerValue(Ljava/lang/String;I)Ljava/lang/Integer;
 
     move-result-object v0
@@ -1205,7 +884,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :upload_quality
+    if-eqz v0, :watermark_int
 
     const-string v1, "fotok.quick.new_theme"
 
@@ -1215,40 +894,11 @@
 
     move-result v1
 
-    if-eqz v1, :upload_quality
+    if-eqz v1, :watermark_int
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result p1
-
-    return p1
-
-    :upload_quality
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokAbOverrides;->isUploadQualityIntegerKey(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :watermark_int
-
-    const-string v0, "fotok.quick.upload_quality"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAbOverrides;->isEnabled(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :watermark_int
-
-    const-string v0, "FoTokAB"
-
-    const-string v1, "integer upload quality -> 1"
-
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v0
-
-    const/4 p1, 0x1
 
     return p1
 
@@ -1472,184 +1122,6 @@
 
     :done
     return p1
-.end method
-
-.method private static isUploadQualityBooleanKey(Ljava/lang/String;)Z
-    .registers 3
-
-    const-string v0, "enable_high_quality_video"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_default_open_hd_video_switch"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "avtools_enable_hd_import_resolution"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "avtools_enable_hd_record_resolution"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_1080p_photo_to_video"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_4k_import_benchmark"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_android_hw_hdr_compile_support"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_catch_bean_high_bitrate"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_creative_edit_hdr_v2"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_fix_hw_hdr_compile"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "enable_hq_vframe"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "hdr_enable_in_business"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_2k_4k_remus_video_res_enable"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_enable_HDR_full_link"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_enable_force_fast_import_hdr"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_enable_hdr_full_link"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_is_enable_record_hdr"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "ve_enable_record_hevc"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    return v0
-
-    :yes
-    const/4 v0, 0x1
-
-    return v0
-.end method
-
-.method private static isUploadQualityIntegerKey(Ljava/lang/String;)Z
-    .registers 3
-
-    const-string v0, "enable_4k_import"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :yes
-
-    const-string v0, "studio_2k_4k_remus_video_res_value"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    return v0
-
-    :yes
-    const/4 v0, 0x1
-
-    return v0
 .end method
 
 .method private static isSaveLocalWatermarkKey(Ljava/lang/String;)Z

@@ -550,8 +550,6 @@
     invoke-virtual {v0, p0, p4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
     :done
-    invoke-static {v0}, Ldev/fotok/bridge/FoTokFont;->apply(Landroid/widget/TextView;)V
-
     return-object v0
 .end method
 
@@ -1799,33 +1797,6 @@
     invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     const/16 v2, 0x10
-    invoke-static {p0, v9, v2}, Ldev/fotok/bridge/FoTokUi;->addGap(Landroid/content/Context;Landroid/widget/LinearLayout;I)V
-
-    # CARD: ШРИФТЫ
-    new-instance v10, Landroid/widget/LinearLayout;
-
-    invoke-direct {v10, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    invoke-static {p0, v10, v0}, Ldev/fotok/bridge/FoTokUi;->styleCard(Landroid/content/Context;Landroid/widget/LinearLayout;Z)V
-
-    const-string v2, "\u0428\u0440\u0438\u0444\u0442\u044b" # Шрифты
-
-    const-string v3, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0438\u043b\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c \u0448\u0440\u0438\u0444\u0442" # Выбрать или загрузить шрифт
-
-    new-instance v4, Ldev/fotok/bridge/FoTokFontMenuClick;
-
-    invoke-direct {v4, p0}, Ldev/fotok/bridge/FoTokFontMenuClick;-><init>(Landroid/content/Context;)V
-
-    invoke-static {p0, v2, v3, v4, v6}, Ldev/fotok/bridge/FoTokUi;->actionRow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;Z)Landroid/view/View;
-
-    move-result-object v11
-
-    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const/16 v2, 0x10
-
     invoke-static {p0, v9, v2}, Ldev/fotok/bridge/FoTokUi;->addGap(Landroid/content/Context;Landroid/widget/LinearLayout;I)V
 
     # CARD: БЕТА ФУНКЦИИ
