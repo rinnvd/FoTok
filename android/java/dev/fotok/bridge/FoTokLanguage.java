@@ -385,6 +385,10 @@ public final class FoTokLanguage {
     return context == null ? source : text(context, source);
   }
 
+  public static String code(Context context) {
+    return effective(context);
+  }
+
   private static String effective(Context context) {
     String selected = selected(context);
     if (!AUTO.equals(selected)) {
