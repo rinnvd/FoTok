@@ -415,13 +415,13 @@ public final class FoTokLanguage {
   };
 
   private static final String[][] RUSSIAN_TEXT = {
-    {"common.cancel", "Cancel"},
-    {"beta.presets.title", "FoTok presets"},
-    {"logs.network.title", "HTTP/WS logcat"},
-    {"json.action.payload", "JSON payload"},
-    {"common.save", "Save"},
-    {"logs.network.description", "URL, headers and payload in logcat"},
-    {"language.automatic", "Automatic"},
+    {"Cancel", "Batal"},
+    {"FoTok presets", "Preset FoTok"},
+    {"HTTP/WS logcat", "Logcat HTTP/WS"},
+    {"JSON payload", "Payload JSON"},
+    {"Save", "Simpan"},
+    {"URL, headers and payload in logcat", "URL, header, dan payload di logcat"},
+    {"Automatic", "Otomatis"},
   };
 
   private FoTokLanguage() {}
