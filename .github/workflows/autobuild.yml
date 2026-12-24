@@ -44,7 +44,7 @@ jobs:
           echo "version=$TIKTOK_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust toolchain
-        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt --target aarch64-linux-android --target armv7-linux-androideabi
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt --target aarch64-linux-android
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -109,14 +109,10 @@ jobs:
             test -s "$SIGN_KEYSTORE"
           fi
           unset KEYSTORE_BASE64
-          ./scripts/build-android.sh armeabi-v7a
           FOTOK_CLASS_PROFILE="$FOTOK_PROFILE" \
-          SO_FILE_ARM32="$GITHUB_WORKSPACE/dist/android/armeabi-v7a/libfotok.so" \
           cargo run --locked --release -- build \
-            --input-apk "$RUNNER_TEMP/tiktok.apk" --out-apk dist/FoTok.apk
-          for abi in arm64-v8a armeabi-v7a; do
-            unzip -p dist/FoTok.apk "lib/$abi/libfotok.so" | cmp - "dist/android/$abi/libfotok.so"
-          done
+            --input-apk "$RUNNER_TEMP/tiktok.apk" --arm64-only --out-apk dist/FoTok.apk
+          unzip -p dist/FoTok.apk "lib/arm64-v8a/libfotok.so" | cmp - "dist/android/arm64-v8a/libfotok.so"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -167,7 +163,7 @@ jobs:
           fi
           release_id=$(gh api "$api/releases/tags/autobuild" --jq 'select(.immutable != true and .draft == false) | .id')
           : "${release_id:?The autobuild release must be published and mutable}"
-          asset="FoTok-$TIKTOK_VERSION-arm64-arm32-${GITHUB_SHA:0:12}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
+          asset="FoTok-$TIKTOK_VERSION-arm64-${GITHUB_SHA:0:12}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
           mv FoTok.apk "$asset"
           gh release upload autobuild "$asset"
           # A failed promotion should leave the old tag and download together.

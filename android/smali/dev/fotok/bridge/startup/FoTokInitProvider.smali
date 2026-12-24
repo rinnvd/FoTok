@@ -104,11 +104,7 @@
 
     move-result-object p0
 
-    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
-
-    move-result v1
-
-    if-eqz v1, :done
+    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -122,7 +118,7 @@
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     :try_end
     .catchall {:try_start .. :try_end} :catchall
 

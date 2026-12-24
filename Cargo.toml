@@ -35,3 +35,11 @@ required-features = ["cli"]
 [lib]
 name = "fotok"
 crate-type = ["rlib", "cdylib"]
+
+# Ship smaller and faster release binaries/native libraries.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

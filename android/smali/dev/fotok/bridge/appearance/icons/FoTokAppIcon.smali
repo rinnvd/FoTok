@@ -56,29 +56,29 @@
 
     if-eq p1, v7, :use_fotok
 
-    invoke-virtual {v0, v3, v4, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v3, v4, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v1, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v1, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v2, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v2, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
     goto :success
 
     :use_fotok
-    invoke-virtual {v0, v2, v4, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v2, v4, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v1, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v1, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v3, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v3, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
     goto :success
 
     :use_default
-    invoke-virtual {v0, v1, v4, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v1, v4, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v2, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v2, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
 
-    invoke-virtual {v0, v3, v5, v6}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+    invoke-static {v0, v3, v5, v6}, Ldev/fotok/bridge/FoTokAppIcon;->setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
     :try_end_31
     .catchall {:try_start_9 .. :try_end_31} :catchall_34
 
@@ -100,6 +100,21 @@
     const/4 p0, 0x0
 
     return p0
+.end method
+
+.method private static setIfNeeded(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V
+    .registers 5
+
+    invoke-virtual {p0, p1}, Landroid/content/pm/PackageManager;->getComponentEnabledSetting(Landroid/content/ComponentName;)I
+
+    move-result v0
+
+    if-eq v0, p2, :done
+
+    invoke-virtual {p0, p1, p2, p3}, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;II)V
+
+    :done
+    return-void
 .end method
 
 .method public static current(Landroid/content/Context;)I

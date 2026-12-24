@@ -41,6 +41,9 @@ fn android_log(message: &str) {
 #[unsafe(no_mangle)]
 pub extern "system" fn JNI_OnLoad(_vm: *mut c_void, _reserved: *mut c_void) -> i32 {
     android_log("FOTOK loaded");
+    // Serializing and logging the whole profile on every process start is only
+    // useful while debugging; release builds skip the allocation and logcat I/O.
+    #[cfg(debug_assertions)]
     match serde_json::to_string(&static_profile()) {
         Ok(json) => android_log(&format!("FOTOK profile JSON: {json}")),
         Err(err) => android_log(&format!("FOTOK profile JSON error: {err}")),

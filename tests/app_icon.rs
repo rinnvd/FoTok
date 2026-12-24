@@ -79,11 +79,13 @@ fn launcher_switch_uses_three_exclusive_activity_aliases_without_killing_app() {
     assert!(app_icon.contains("com.ss.android.ugc.aweme.splash.SplashActivity"));
     assert!(app_icon.contains("dev.fotok.bridge.FoTokLauncher"));
     assert!(app_icon.contains("dev.fotok.bridge.FoTokGitLabLauncher"));
+    assert_eq!(app_icon.matches("FoTokAppIcon;->setIfNeeded").count(), 9);
+    assert!(app_icon.contains("method private static setIfNeeded"));
     assert_eq!(
         app_icon
             .matches("setComponentEnabledSetting(Landroid/content/ComponentName;II)V")
             .count(),
-        9
+        1
     );
     assert!(app_icon.contains("const/4 v4, 0x1"));
     assert!(app_icon.contains("const/4 v5, 0x2"));

@@ -57,11 +57,16 @@ public final class FoTokUpdates {
   private FoTokUpdates() {}
 
   public static void start(Context context) {
-    try {
-      refreshJobs(context);
-    } catch (RuntimeException error) {
-      Log.w(TAG, "Cannot schedule update checks", error);
-    }
+    final Context app = context.getApplicationContext();
+    final Context target = app != null ? app : context;
+    // Keep JobScheduler/shared-preference IPC off the app startup path.
+    WORK.execute(() -> {
+      try {
+        refreshJobs(target);
+      } catch (RuntimeException error) {
+        Log.w(TAG, "Cannot schedule update checks", error);
+      }
+    });
   }
 
   public static void show(Context context) {

@@ -10,23 +10,39 @@ fn provider_template() -> String {
 #[test]
 fn first_run_sets_tiktok_theme_to_follow_the_device() {
     let provider = provider_template();
+    let method_start = provider
+        .find(".method private static initializeSystemTheme")
+        .expect("system theme method");
+    let method_end = provider[method_start..]
+        .find(".end method")
+        .map(|offset| method_start + offset)
+        .expect("system theme method end");
+    let theme = &provider[method_start..method_end];
 
-    assert!(provider.contains("fotok.stock_theme.system_initialized"));
-    assert!(provider.contains(r#"const-string v1, "sp_dark_mode""#));
-    assert!(provider.contains(r#"const-string v1, "dark_mode""#));
-    assert!(provider.contains("const/4 v2, -0x1"));
-    assert!(provider.contains(
+    assert!(theme.contains("fotok.stock_theme.system_initialized"));
+    assert!(theme.contains(r#"const-string v1, "sp_dark_mode""#));
+    assert!(theme.contains(r#"const-string v1, "dark_mode""#));
+    assert!(theme.contains("const/4 v2, -0x1"));
+    assert!(theme.contains(
         "SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;"
     ));
+    assert!(!theme.contains("SharedPreferences$Editor;->commit()Z"));
 
-    let stock_theme_commit = provider
-        .find("SharedPreferences$Editor;->commit()Z")
-        .expect("stock theme commit");
-    let sentinel_write = provider[stock_theme_commit..]
+    let apply_offsets: Vec<usize> = theme
+        .match_indices("SharedPreferences$Editor;->apply()V")
+        .map(|(offset, _)| offset)
+        .collect();
+    assert_eq!(apply_offsets.len(), 2);
+
+    let dark_mode_write = theme
+        .find("SharedPreferences$Editor;->putInt")
+        .expect("dark mode write");
+    let sentinel_write = theme
         .find("SharedPreferences$Editor;->putBoolean")
-        .map(|offset| stock_theme_commit + offset)
         .expect("one-time sentinel write");
-    assert!(stock_theme_commit < sentinel_write);
+    assert!(dark_mode_write < apply_offsets[0]);
+    assert!(apply_offsets[0] < sentinel_write);
+    assert!(sentinel_write < apply_offsets[1]);
 }
 
 #[test]
