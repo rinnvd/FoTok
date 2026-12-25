@@ -83,7 +83,9 @@ fn copy_existing_entries<R: Read + Seek, W: Write + Seek>(
 }
 
 pub(crate) fn is_dex_entry(name: &str) -> bool {
-    let Some(suffix) = name.strip_prefix("classes").and_then(|rest| rest.strip_suffix(".dex"))
+    let Some(suffix) = name
+        .strip_prefix("classes")
+        .and_then(|rest| rest.strip_suffix(".dex"))
     else {
         return false;
     };
