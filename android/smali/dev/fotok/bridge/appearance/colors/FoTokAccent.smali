@@ -446,6 +446,13 @@
     move-result v0
     if-eqz v0, :none
 
+    sget-object v0, Ldev/fotok/bridge/FoTokDynamicColors;->resources:Landroid/content/res/Resources;
+    if-eqz v0, :custom
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokAccent;->color(Landroid/content/Context;)I
+    move-result v0
+    if-eqz v0, :none
+
+    :custom
     invoke-static {p0}, Ldev/fotok/bridge/FoTokAccent;->elementColor(Landroid/content/Context;)I
 
     move-result p0

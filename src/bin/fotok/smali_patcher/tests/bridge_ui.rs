@@ -2212,6 +2212,20 @@ fn patch_dir_writes_fotok_color_controls() {
     assert!(accent.contains("resolveMessages"));
     assert!(accent.contains("resolveLive"));
     assert!(accent.contains("resolveCreation"));
+    let resolve_likes = accent
+        .split(".method public static resolveLikes(Landroid/content/Context;)I")
+        .nth(1)
+        .and_then(|tail| tail.split(".end method").next())
+        .expect("read resolveLikes");
+    let custom_accent_guard = resolve_likes
+        .find("FoTokDynamicColors;->resources:Landroid/content/res/Resources;")
+        .expect("resolveLikes checks wallpaper palette state");
+    assert!(resolve_likes[custom_accent_guard..]
+        .contains("FoTokAccent;->color(Landroid/content/Context;)I"));
+    let element_color = resolve_likes
+        .find("FoTokAccent;->elementColor(Landroid/content/Context;)I")
+        .expect("resolveLikes resolves the active accent");
+    assert!(custom_accent_guard < element_color);
 
     let color_ui =
         fs::read_to_string(bridge_dir.join("FoTokColorUi.smali")).expect("read color UI smali");
