@@ -118,7 +118,7 @@ public final class FoTokDeletedMessages {
 
   private FoTokDeletedMessages() {}
 
-  /** Initializes process-local state and schedules retention cleanup. */
+  /** Initializes process-local state; database work starts lazily on first use. */
   public static void init(Context inputContext) {
     if (inputContext == null) {
       return;
@@ -126,10 +126,6 @@ public final class FoTokDeletedMessages {
     Context applicationContext = inputContext.getApplicationContext();
     context = applicationContext != null ? applicationContext : inputContext;
     mainProcess = isMainProcess(context);
-    if (!mainProcess || !isEnabled(context)) {
-      return;
-    }
-    DATABASE_EXECUTOR.execute(WorkerTask.prune());
   }
 
   /** Captures immutable message data before TikTok can mutate it during recall. */

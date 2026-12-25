@@ -166,12 +166,6 @@
 
     if-eqz v0, :done
 
-    invoke-static {v0}, Ldev/fotok/bridge/FoTokAppIcon;->current(Landroid/content/Context;)I
-
-    move-result v1
-
-    invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokAppIcon;->apply(Landroid/content/Context;I)Z
-
     invoke-static {v0}, Ldev/fotok/bridge/FoTokContentControls;->init(Landroid/content/Context;)V
 
     invoke-static {v0}, Ldev/fotok/bridge/FoTokLanguage;->init(Landroid/content/Context;)V

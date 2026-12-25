@@ -5051,37 +5051,6 @@
 
     sput-boolean p0, Ldev/fotok/bridge/FoTokDeletedMessages;->mainProcess:Z
 
-    .line 133
-    sget-boolean p0, Ldev/fotok/bridge/FoTokDeletedMessages;->mainProcess:Z
-
-    if-eqz p0, :cond_2b
-
-    sget-object p0, Ldev/fotok/bridge/FoTokDeletedMessages;->context:Landroid/content/Context;
-
-    invoke-static {p0}, Ldev/fotok/bridge/FoTokDeletedMessages;->isEnabled(Landroid/content/Context;)Z
-
-    move-result p0
-
-    if-nez p0, :cond_21
-
-    goto :goto_2b
-
-    .line 136
-    :cond_21
-    sget-object p0, Ldev/fotok/bridge/FoTokDeletedMessages;->DATABASE_EXECUTOR:Ljava/util/concurrent/ExecutorService;
-
-    invoke-static {}, Ldev/fotok/bridge/FoTokDeletedMessages$WorkerTask;->prune()Ldev/fotok/bridge/FoTokDeletedMessages$WorkerTask;
-
-    move-result-object v0
-
-    invoke-interface {p0, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
-
-    .line 137
-    return-void
-
-    .line 134
-    :cond_2b
-    :goto_2b
     return-void
 .end method
 

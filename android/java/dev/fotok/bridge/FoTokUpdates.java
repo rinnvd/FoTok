@@ -57,6 +57,9 @@ public final class FoTokUpdates {
   private FoTokUpdates() {}
 
   public static void start(Context context) {
+    if (!FoTokOtaClient.isConfigured()) {
+      return;
+    }
     final Context app = context.getApplicationContext();
     final Context target = app != null ? app : context;
     // Keep JobScheduler/shared-preference IPC off the app startup path.

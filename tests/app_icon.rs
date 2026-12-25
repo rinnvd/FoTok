@@ -144,9 +144,11 @@ fn launcher_assets_include_legacy_and_adaptive_variants() {
 }
 
 #[test]
-fn startup_reconciles_disabled_launcher_without_skipping_current_icon() {
+fn startup_skips_launcher_reconcile_while_picker_still_applies() {
     let bridge = project_root().join("android/smali/dev/fotok/bridge");
     let icon = read(bridge.join("appearance/icons/FoTokAppIcon.smali"));
+    let click = read(bridge.join("appearance/icons/FoTokAppIconClick.smali"));
+    let ui = read(bridge.join("appearance/icons/FoTokAppIconUi.smali"));
     let provider = read(bridge.join("startup/FoTokInitProvider.smali"));
     let apply = icon
         .split(".method public static apply(")
@@ -156,6 +158,8 @@ fn startup_reconciles_disabled_launcher_without_skipping_current_icon() {
         .next()
         .unwrap();
     assert!(!apply.contains("->current("));
-    assert!(provider.contains("FoTokAppIcon;->current(Landroid/content/Context;)I"));
-    assert!(provider.contains("FoTokAppIcon;->apply(Landroid/content/Context;I)Z"));
+    assert!(!provider.contains("FoTokAppIcon;->current(Landroid/content/Context;)I"));
+    assert!(!provider.contains("FoTokAppIcon;->apply(Landroid/content/Context;I)Z"));
+    assert!(ui.contains("FoTokAppIcon;->current(Landroid/content/Context;)I"));
+    assert!(click.contains("FoTokAppIcon;->apply(Landroid/content/Context;I)Z"));
 }
