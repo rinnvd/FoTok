@@ -543,13 +543,10 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    if-eqz p4, :done
-
     sget-object p0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, p0, p4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    :done
     return-object v0
 .end method
 
