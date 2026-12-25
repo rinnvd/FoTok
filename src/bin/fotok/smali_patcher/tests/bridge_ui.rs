@@ -2220,8 +2220,10 @@ fn patch_dir_writes_fotok_color_controls() {
     let custom_accent_guard = resolve_likes
         .find("FoTokDynamicColors;->resources:Landroid/content/res/Resources;")
         .expect("resolveLikes checks wallpaper palette state");
-    assert!(resolve_likes[custom_accent_guard..]
-        .contains("FoTokAccent;->color(Landroid/content/Context;)I"));
+    assert!(
+        resolve_likes[custom_accent_guard..]
+            .contains("FoTokAccent;->color(Landroid/content/Context;)I")
+    );
     let element_color = resolve_likes
         .find("FoTokAccent;->elementColor(Landroid/content/Context;)I")
         .expect("resolveLikes resolves the active accent");
