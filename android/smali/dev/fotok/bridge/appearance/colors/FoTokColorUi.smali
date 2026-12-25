@@ -134,6 +134,10 @@
 
     invoke-virtual {v6, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
 
+    sget-object v7, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     const-string v7, "#FF2D55"
 
     invoke-virtual {v6, v7}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V

@@ -379,6 +379,10 @@
     .line 466
     invoke-virtual {v0, p1}, Landroid/widget/CheckBox;->setText(Ljava/lang/CharSequence;)V
 
+    sget-object p0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     .line 467
     invoke-virtual {v0, p2}, Landroid/widget/CheckBox;->setChecked(Z)V
 
@@ -977,6 +981,10 @@
 
     .line 458
     invoke-virtual {v0, p2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 459
     invoke-virtual {v0, p3}, Landroid/widget/EditText;->setSingleLine(Z)V

@@ -2491,6 +2491,10 @@
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
+    sget-object v2, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     iput-object v1, p0, Ldev/fotok/bridge/FoTokCameraActivity;->status:Landroid/widget/TextView;
 
     iget-object v1, p0, Ldev/fotok/bridge/FoTokCameraActivity;->status:Landroid/widget/TextView;
@@ -2512,6 +2516,10 @@
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    sget-object v2, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     iget-object v1, p0, Ldev/fotok/bridge/FoTokCameraActivity;->record:Landroid/widget/Button;
 

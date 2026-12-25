@@ -111,6 +111,10 @@
     .line 196
     invoke-virtual {p2, v1}, Landroid/widget/EditText;->setSelectAllOnFocus(Z)V
 
+    sget-object v5, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {p2, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     .line 197
     if-eqz p6, :cond_4e
 

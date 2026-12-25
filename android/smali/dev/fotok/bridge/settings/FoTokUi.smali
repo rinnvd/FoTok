@@ -1098,6 +1098,10 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
+    sget-object v3, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     const-string v3, "UA"
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
@@ -1245,6 +1249,10 @@
     const/4 v3, 0x2
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setInputType(I)V
+
+    sget-object v3, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     const-string v3, "44538806787"
 

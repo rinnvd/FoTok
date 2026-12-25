@@ -84,6 +84,10 @@
 
     invoke-virtual {v4, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
+    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
     const/4 v1, 0x6
 
     invoke-virtual {v4, v1}, Landroid/widget/EditText;->setMinLines(I)V
