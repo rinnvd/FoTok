@@ -69,8 +69,11 @@ fn copy_existing_entries<R: Read + Seek, W: Write + Seek>(
             continue;
         }
 
-        if name == "resources.arsc" && entry.compression() != CompressionMethod::Stored {
-            writer.start_file(name, options_for_existing_entry(&entry, "resources.arsc"))?;
+        if (name == "resources.arsc" || is_dex_entry(&name))
+            && entry.compression() != CompressionMethod::Stored
+        {
+            let options = options_for_existing_entry(&entry, &name);
+            writer.start_file(name, options)?;
             std::io::copy(&mut entry, writer)?;
         } else {
             writer.raw_copy_file(entry)?;
@@ -79,11 +82,26 @@ fn copy_existing_entries<R: Read + Seek, W: Write + Seek>(
     Ok(())
 }
 
+pub(crate) fn is_dex_entry(name: &str) -> bool {
+    let Some(suffix) = name.strip_prefix("classes").and_then(|rest| rest.strip_suffix(".dex"))
+    else {
+        return false;
+    };
+    suffix.is_empty() || (suffix.chars().all(|ch| ch.is_ascii_digit()) && !suffix.starts_with('0'))
+}
+
 fn add_replacement_entry<W: Write + Seek>(
     writer: &mut ZipWriter<W>,
     replacement: ApkEntryReplacement,
 ) -> Result<()> {
-    let mut options = SimpleFileOptions::default().compression_method(replacement.compression);
+    // ART maps uncompressed dex straight from the APK. Compressed dex forces
+    // dex2oat to copy the whole dex into a private writable vdex file.
+    let compression = if is_dex_entry(&replacement.name) {
+        CompressionMethod::Stored
+    } else {
+        replacement.compression
+    };
+    let mut options = SimpleFileOptions::default().compression_method(compression);
     if let Some(mode) = replacement.unix_permissions {
         options = options.unix_permissions(mode);
     }
@@ -99,7 +117,7 @@ fn add_replacement_entry<W: Write + Seek>(
 }
 
 fn options_for_existing_entry(entry: &zip::read::ZipFile<'_>, name: &str) -> SimpleFileOptions {
-    let compression = if name == "resources.arsc" {
+    let compression = if name == "resources.arsc" || is_dex_entry(name) {
         CompressionMethod::Stored
     } else {
         entry.compression()
@@ -150,10 +168,18 @@ mod tests {
             read_entry(&mut archive, "lib/arm64-v8a/libfotok.so"),
             b"new-so".to_vec()
         );
-        let resources = archive
-            .by_name("resources.arsc")
-            .expect("resources entry exists");
-        assert_eq!(resources.compression(), CompressionMethod::Stored);
+        {
+            let resources = archive
+                .by_name("resources.arsc")
+                .expect("resources entry exists");
+            assert_eq!(resources.compression(), CompressionMethod::Stored);
+        }
+        {
+            let classes = archive
+                .by_name("classes.dex")
+                .expect("classes entry exists");
+            assert_eq!(classes.compression(), CompressionMethod::Stored);
+        }
 
         fs::remove_dir_all(dir).ok();
     }
