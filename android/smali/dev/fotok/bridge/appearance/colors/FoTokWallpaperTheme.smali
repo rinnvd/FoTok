@@ -341,7 +341,37 @@
 .end method
 
 .method public static register(Landroid/content/Context;)V
-    .registers 2
+    .registers 4
+
+    if-eqz p0, :done
+
+    const-string v0, "fotok"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "fotok.enabled"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :done
+
+    const-string v1, "fotok.appearance.wallpaper_colors"
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :done
 
     sget-object v0, Ldev/fotok/bridge/FoTokWallpaperTheme;->instance:Ldev/fotok/bridge/FoTokWallpaperTheme;
 
@@ -394,6 +424,7 @@
 
     :cond_33
     :goto_33
+    :done
     return-void
 .end method
 

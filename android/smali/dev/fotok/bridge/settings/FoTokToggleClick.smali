@@ -139,6 +139,53 @@
 
     iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->key:Ljava/lang/String;
 
+    const-string v3, "fotok.autostreak"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :check_wallpaper_enable
+
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->context:Landroid/content/Context;
+
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokStreakScheduler;->start(Landroid/content/Context;)V
+
+    :check_wallpaper_enable
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->key:Ljava/lang/String;
+
+    const-string v3, "fotok.appearance.wallpaper_colors"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :check_master_enable
+
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->context:Landroid/content/Context;
+
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokWallpaperTheme;->register(Landroid/content/Context;)V
+
+    goto :check_rss_enable
+
+    :check_master_enable
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->key:Ljava/lang/String;
+
+    const-string v3, "fotok.enabled"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :check_rss_enable
+
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->context:Landroid/content/Context;
+
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokWallpaperTheme;->register(Landroid/content/Context;)V
+
+    :check_rss_enable
+    iget-object v2, p0, Ldev/fotok/bridge/FoTokToggleClick;->key:Ljava/lang/String;
+
     const-string v3, "fotok.rss.enabled"
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

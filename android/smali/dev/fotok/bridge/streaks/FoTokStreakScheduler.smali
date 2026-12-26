@@ -10,11 +10,40 @@
     return-void
 .end method
 
+.method public static isEnabled(Landroid/content/Context;)Z
+    .registers 4
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :done
+
+    const-string v1, "fotok"
+
+    invoke-virtual {p0, v1, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object p0
+
+    const-string v1, "fotok.autostreak"
+
+    invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    :done
+    return v0
+.end method
+
 # Called from attachBaseContext – fires first check after 5s, then every 12h automatically.
 .method public static start(Landroid/content/Context;)V
     .registers 6
 
     if-eqz p0, :done
+
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokStreakScheduler;->isEnabled(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :done
 
     sget-boolean v0, Ldev/fotok/bridge/FoTokStreakScheduler;->started:Z
 

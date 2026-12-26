@@ -8,23 +8,9 @@
 
 .field private static final PREFS_NAME:Ljava/lang/String; = "fotok"
 
-.field private static final TEXT_PATTERN:Ljava/util/regex/Pattern;
+.field private static TEXT_PATTERN:Ljava/util/regex/Pattern;
 
 .field private static volatile context:Landroid/content/Context;
-
-.method static constructor <clinit>()V
-    .registers 1
-
-    const-string v0, "(?iu)(?:tik[\\s_-]*tok[\\s_-]*you|tik[\\s_-]*you[\\s_-]*tok|тик[\\s_-]*ток[\\s_-]*ю|(?<![\\p{L}\\p{N}])(?:ttu|тт[\\s_-]*ю|тт[\\s_-]*йоу)(?![\\p{L}\\p{N}]))"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Ldev/fotok/bridge/FoTokTikTokYouFilter;->TEXT_PATTERN:Ljava/util/regex/Pattern;
-
-    return-void
-.end method
 
 .method private constructor <init>()V
     .registers 1
@@ -180,6 +166,17 @@
 
     sget-object v0, Ldev/fotok/bridge/FoTokTikTokYouFilter;->TEXT_PATTERN:Ljava/util/regex/Pattern;
 
+    if-eqz v0, :have_pattern
+
+    const-string v0, "(?iu)(?:tik[\\s_-]*tok[\\s_-]*you|tik[\\s_-]*you[\\s_-]*tok|тик[\\s_-]*ток[\\s_-]*ю|(?<![\\p{L}\\p{N}])(?:ttu|тт[\\s_-]*ю|тт[\\s_-]*йоу)(?![\\p{L}\\p{N}]))"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Ldev/fotok/bridge/FoTokTikTokYouFilter;->TEXT_PATTERN:Ljava/util/regex/Pattern;
+
+    :have_pattern
     invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object p0

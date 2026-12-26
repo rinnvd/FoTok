@@ -198,6 +198,14 @@
 
     move-result-object v0
 
+    const-string v1, "default"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :done
+
     invoke-static {p0, p1, v0}, Ldev/fotok/bridge/FoTokIconPackAsset;->applyToTreeWithPack(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
 
     return-void

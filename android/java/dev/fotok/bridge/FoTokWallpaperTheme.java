@@ -53,6 +53,13 @@ public final class FoTokWallpaperTheme implements Application.ActivityLifecycleC
   }
 
   public static void register(Context context) {
+    if (context == null) {
+      return;
+    }
+    SharedPreferences prefs = context.getSharedPreferences("fotok", Context.MODE_PRIVATE);
+    if (!prefs.getBoolean(ENABLED, true) || !prefs.getBoolean(WALLPAPER, false)) {
+      return;
+    }
     if (instance != null || !(context.getApplicationContext() instanceof Application)) {
       return;
     }
