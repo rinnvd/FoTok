@@ -134,13 +134,7 @@
 
     move-result-object p0
 
-    const/4 v0, 0x1
-
-    invoke-static {p1, p0, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
+    invoke-static {p1, p0}, Ldev/fotok/bridge/FoTokCrashToastRunnable;->post(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 108
     :cond_23

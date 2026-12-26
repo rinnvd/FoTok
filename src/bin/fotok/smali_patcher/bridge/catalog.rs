@@ -456,6 +456,10 @@ const FOTOK_CRASH_DIALOG_RUNNABLE_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/diagnostics/FoTokCrashDialogRunnable.smali"
 ));
+const FOTOK_CRASH_TOAST_RUNNABLE_SMALI: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/android/smali/dev/fotok/bridge/diagnostics/FoTokCrashToastRunnable.smali"
+));
 const FOTOK_CRASH_OPEN_LOGS_CLICK_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/diagnostics/FoTokCrashOpenLogsClick.smali"
@@ -1141,6 +1145,10 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
     (
         "FoTokCrashDialogRunnable.smali",
         FOTOK_CRASH_DIALOG_RUNNABLE_SMALI,
+    ),
+    (
+        "FoTokCrashToastRunnable.smali",
+        FOTOK_CRASH_TOAST_RUNNABLE_SMALI,
     ),
     (
         "FoTokCrashOpenLogsClick.smali",
