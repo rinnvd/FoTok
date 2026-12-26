@@ -52,9 +52,8 @@ fn update_scheduler_is_skipped_when_ota_is_not_configured() {
 
 #[test]
 fn tiktok_you_filter_compiles_pattern_lazily() {
-    let filter = read(
-        project_root().join("android/smali/dev/fotok/bridge/feed/FoTokTikTokYouFilter.smali"),
-    );
+    let filter =
+        read(project_root().join("android/smali/dev/fotok/bridge/feed/FoTokTikTokYouFilter.smali"));
     assert!(!filter.contains(".method static constructor <clinit>()V"));
     let matches = method(
         &filter,
@@ -64,31 +63,44 @@ fn tiktok_you_filter_compiles_pattern_lazily() {
         .find("Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;")
         .expect("lazy pattern compile");
     let matcher = matches
-        .find("Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;")
+        .find(
+            "Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;",
+        )
         .expect("pattern use");
     assert!(compile < matcher);
-    let init = method(&filter, ".method public static init(Landroid/content/Context;)V");
+    let init = method(
+        &filter,
+        ".method public static init(Landroid/content/Context;)V",
+    );
     assert!(!init.contains("Pattern;->compile"));
 }
 
 #[test]
 fn default_icon_pack_skips_tree_walk() {
     let asset = read(
-        project_root().join("android/smali/dev/fotok/bridge/appearance/icons/FoTokIconPackAsset.smali"),
+        project_root()
+            .join("android/smali/dev/fotok/bridge/appearance/icons/FoTokIconPackAsset.smali"),
     );
     let apply = asset
         .split(".method static applyToTree(")
         .nth(1)
         .and_then(|tail| tail.split(".end method").next())
         .expect("applyToTree method");
-    assert_eq!(apply.matches("FoTokIconPackAsset;->selectedPack").count(), 1);
+    assert_eq!(
+        apply.matches("FoTokIconPackAsset;->selectedPack").count(),
+        1
+    );
     let default_guard = apply
         .find("const-string v1, \"default\"")
         .expect("default icon pack guard");
+    let empty_guard = apply
+        .find("Ljava/util/WeakHashMap;->isEmpty()Z")
+        .expect("skip empty icon restoration guard");
     let walk = apply
         .find("FoTokIconPackAsset;->applyToTreeWithPack")
         .expect("icon tree walk");
-    assert!(default_guard < walk);
+    assert!(default_guard < empty_guard);
+    assert!(empty_guard < walk);
 }
 
 #[test]
@@ -108,13 +120,9 @@ fn streak_scheduler_skips_work_when_disabled_and_starts_on_enable() {
         .expect("streak started guard");
     assert!(enabled < started_guard);
 
-    let toggle = read(
-        project_root().join("android/smali/dev/fotok/bridge/settings/FoTokToggleClick.smali"),
-    );
-    let click = method(
-        &toggle,
-        ".method public onClick(Landroid/view/View;)V",
-    );
+    let toggle =
+        read(project_root().join("android/smali/dev/fotok/bridge/settings/FoTokToggleClick.smali"));
+    let click = method(&toggle, ".method public onClick(Landroid/view/View;)V");
     let key = click
         .find("const-string v3, \"fotok.autostreak\"")
         .expect("autostreak toggle key");
@@ -127,9 +135,8 @@ fn streak_scheduler_skips_work_when_disabled_and_starts_on_enable() {
 #[test]
 fn wallpaper_theme_registers_only_when_requested() {
     let theme = read(
-        project_root().join(
-            "android/smali/dev/fotok/bridge/appearance/colors/FoTokWallpaperTheme.smali",
-        ),
+        project_root()
+            .join("android/smali/dev/fotok/bridge/appearance/colors/FoTokWallpaperTheme.smali"),
     );
     let register = method(
         &theme,
@@ -143,13 +150,9 @@ fn wallpaper_theme_registers_only_when_requested() {
         .expect("wallpaper theme construction");
     assert!(requested < construction);
 
-    let toggle = read(
-        project_root().join("android/smali/dev/fotok/bridge/settings/FoTokToggleClick.smali"),
-    );
-    let click = method(
-        &toggle,
-        ".method public onClick(Landroid/view/View;)V",
-    );
+    let toggle =
+        read(project_root().join("android/smali/dev/fotok/bridge/settings/FoTokToggleClick.smali"));
+    let click = method(&toggle, ".method public onClick(Landroid/view/View;)V");
     let key = click
         .find("const-string v3, \"fotok.appearance.wallpaper_colors\"")
         .expect("wallpaper toggle key");
@@ -158,8 +161,6 @@ fn wallpaper_theme_registers_only_when_requested() {
         .expect("wallpaper registration on enable");
     assert!(key < register_call);
 
-    let java = read(
-        project_root().join("android/java/dev/fotok/bridge/FoTokWallpaperTheme.java"),
-    );
+    let java = read(project_root().join("android/java/dev/fotok/bridge/FoTokWallpaperTheme.java"));
     assert!(java.contains("prefs.getBoolean(WALLPAPER, false)"));
 }

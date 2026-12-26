@@ -204,8 +204,17 @@
 
     move-result v1
 
-    if-eqz v1, :done
+    if-eqz v1, :walk_tree
 
+    sget-object v2, Ldev/fotok/bridge/FoTokIconPackAsset;->ORIGINAL_DRAWABLES:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v2}, Ljava/util/WeakHashMap;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :done
+
+    :walk_tree
     invoke-static {p0, p1, v0}, Ldev/fotok/bridge/FoTokIconPackAsset;->applyToTreeWithPack(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
 
     return-void
