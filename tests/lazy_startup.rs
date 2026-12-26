@@ -101,6 +101,19 @@ fn default_icon_pack_skips_tree_walk() {
         .expect("icon tree walk");
     assert!(default_guard < empty_guard);
     assert!(empty_guard < walk);
+
+    let registers = apply
+        .lines()
+        .find_map(|line| line.trim().strip_prefix(".registers "))
+        .and_then(|count| count.parse::<u32>().ok())
+        .expect("applyToTree register count");
+    assert_eq!(registers, 4);
+    for local in ["v2", "v3", "v4"] {
+        assert!(
+            !apply.contains(&format!(" {local},")) && !apply.contains(&format!(" {local}\n")),
+            "applyToTree must not overwrite parameter registers with {local}"
+        );
+    }
 }
 
 #[test]

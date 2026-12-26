@@ -194,6 +194,7 @@
     goto :done
 
     :read_selected_pack
+    # With .registers 4 and two parameters, p0/p1 alias v2/v3; only use v0/v1 here.
     invoke-static {p0}, Ldev/fotok/bridge/FoTokIconPackAsset;->selectedPack(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -206,13 +207,13 @@
 
     if-eqz v1, :walk_tree
 
-    sget-object v2, Ldev/fotok/bridge/FoTokIconPackAsset;->ORIGINAL_DRAWABLES:Ljava/util/WeakHashMap;
+    sget-object v1, Ldev/fotok/bridge/FoTokIconPackAsset;->ORIGINAL_DRAWABLES:Ljava/util/WeakHashMap;
 
-    invoke-virtual {v2}, Ljava/util/WeakHashMap;->isEmpty()Z
+    invoke-virtual {v1}, Ljava/util/WeakHashMap;->isEmpty()Z
 
-    move-result v2
+    move-result v1
 
-    if-eqz v2, :done
+    if-eqz v1, :done
 
     :walk_tree
     invoke-static {p0, p1, v0}, Ldev/fotok/bridge/FoTokIconPackAsset;->applyToTreeWithPack(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
