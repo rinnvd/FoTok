@@ -51,7 +51,7 @@
 
     const/4 v4, 0x2
 
-    if-ne v0, v4, :done
+    if-eq v0, v4, :done
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -61,7 +61,7 @@
 
     move-result v4
 
-    if-eqz v4, :set_dark
+    if-nez v4, :set_dark
 
     invoke-interface {v5, v2, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 

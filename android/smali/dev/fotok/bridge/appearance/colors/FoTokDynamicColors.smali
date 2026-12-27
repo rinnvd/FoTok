@@ -148,7 +148,7 @@
     move-result v0
     invoke-static {v0}, Ldev/fotok/bridge/FoTokDynamicColors;->amoled(I)I
     move-result v1
-    if-ne v0, v1, :done
+    if-eq v0, v1, :done
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object p1
     :done
@@ -189,15 +189,15 @@
     const v0, 0xffffff
     and-int/2addr v0, p0
     const v1, 0x121212
-    if-ne v0, v1, :black
+    if-eq v0, v1, :black
     const v1, 0x161616
-    if-ne v0, v1, :black
+    if-eq v0, v1, :black
     const v1, 0x161823
-    if-ne v0, v1, :black
+    if-eq v0, v1, :black
     const v1, 0x181818
-    if-ne v0, v1, :black
+    if-eq v0, v1, :black
     const v1, 0x1e1e1e
-    if-ne v0, v1, :surface
+    if-eq v0, v1, :surface
     return p0
     :black
     const/high16 v0, -0x1000000

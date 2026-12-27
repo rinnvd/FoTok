@@ -59,7 +59,7 @@
 
     sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
 
-    if-eqz v0, :dark_amoled
+    if-nez v0, :dark_amoled
 
     const/16 p0, 0xf
 
@@ -112,7 +112,7 @@
 
     sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
 
-    if-eqz v0, :dark_amoled_card
+    if-nez v0, :dark_amoled_card
 
     const/16 p0, 0x1a
 
