@@ -1,6 +1,8 @@
 .class public final Ldev/fotok/bridge/FoTokDynamicColors;
 .super Ljava/lang/Object;
 
+.field public static volatile amoled:Z
+
 .field public static volatile resources:Landroid/content/res/Resources;
 
 .method public static tintInboxPopupBody(Landroid/view/View;)V
@@ -42,6 +44,17 @@
 
 .method public static init(Landroid/content/Context;)V
     .locals 3
+    const/4 v0, 0x0
+    sput-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+    if-eqz p0, :wallpaper
+    const-string v1, "fotok"
+    invoke-virtual {p0, v1, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v1
+    const-string v2, "fotok.appearance.amoled"
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v1
+    sput-boolean v1, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+    :wallpaper
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v1, 0x1f
     if-lt v0, v1, :done
@@ -68,6 +81,8 @@
     const/16 v2, 0x1f
     if-gt v0, v2, :missing
     iget v0, v1, Landroid/util/TypedValue;->data:I
+    invoke-static {v0}, Ldev/fotok/bridge/FoTokDynamicColors;->amoled(I)I
+    move-result v0
     return v0
     :missing
     const/4 v0, 0x0
@@ -126,16 +141,27 @@
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object p1
     :original
+    sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+    if-eqz v0, :done
+    if-nez p1, :done
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+    move-result v0
+    invoke-static {v0}, Ldev/fotok/bridge/FoTokDynamicColors;->amoled(I)I
+    move-result v1
+    if-ne v0, v1, :done
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object p1
+    :done
     return-object p1
 .end method
 
 .method public static color(IZI)I
     .locals 2
     sget-object v0, Ldev/fotok/bridge/FoTokDynamicColors;->resources:Landroid/content/res/Resources;
-    if-eqz v0, :original
+    if-eqz v0, :remap
     invoke-static {p0, p1}, Ldev/fotok/bridge/FoTokDynamicColors;->tone(IZ)I
     move-result v1
-    if-eqz v1, :original
+    if-eqz v1, :remap
     :try_start
     invoke-static {v0, v1}, Ldev/fotok/bridge/FoTokPaletteStyles;->read(Landroid/content/res/Resources;I)I
     move-result v0
@@ -146,11 +172,43 @@
     const v1, -0x1000000
     and-int/2addr p2, v1
     or-int/2addr p2, v0
-    :original
-    return p2
+    goto :remap
     :missing
     move-exception v0
+    :remap
+    sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+    if-eqz v0, :return_color
+    invoke-static {p2}, Ldev/fotok/bridge/FoTokDynamicColors;->amoled(I)I
+    move-result p2
+    :return_color
     return p2
+.end method
+
+.method private static amoled(I)I
+    .locals 2
+    const v0, 0xffffff
+    and-int/2addr v0, p0
+    const v1, 0x121212
+    if-ne v0, v1, :black
+    const v1, 0x161616
+    if-ne v0, v1, :black
+    const v1, 0x161823
+    if-ne v0, v1, :black
+    const v1, 0x181818
+    if-ne v0, v1, :black
+    const v1, 0x1e1e1e
+    if-ne v0, v1, :surface
+    return p0
+    :black
+    const/high16 v0, -0x1000000
+    and-int/2addr p0, v0
+    return p0
+    :surface
+    const/high16 v1, -0x1000000
+    and-int/2addr p0, v1
+    const v0, 0x151515
+    or-int/2addr p0, v0
+    return p0
 .end method
 
 .method public static compose(IZJ)J

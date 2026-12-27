@@ -11,6 +11,7 @@ mod dynamic_colors;
 mod external_links;
 mod feature_flags;
 mod feed;
+mod feed_ui;
 mod google_auth;
 mod json_actions;
 mod message_time;
@@ -53,6 +54,7 @@ pub(in crate::smali_patcher) use downloads::*;
 pub(in crate::smali_patcher) use external_links::*;
 pub(in crate::smali_patcher) use feature_flags::*;
 pub(in crate::smali_patcher) use feed::*;
+pub(in crate::smali_patcher) use feed_ui::*;
 pub(in crate::smali_patcher) use google_auth::*;
 pub(in crate::smali_patcher) use json_actions::*;
 pub(in crate::smali_patcher) use messaging::*;
@@ -290,6 +292,7 @@ impl PatchPipeline {
                 patch_open_edit_page_handler_streak_params,
             ),
             transform("disable Tako feed icon", patch_fotok_tako_feed_icon),
+            transform("hide feed overlay elements", patch_fotok_feed_overlay),
             transform("start RSS scheduler", patch_fotok_rss_scheduler_start),
             transform("bind streak session", patch_fotok_streak_session_bind),
             transform(

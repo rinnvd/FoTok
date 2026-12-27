@@ -24,6 +24,7 @@ const EXTERNAL_METHOD_SOURCES: &[&str] = &[
     include_str!("../transforms/external_links.rs"),
     include_str!("../transforms/feature_flags.rs"),
     include_str!("../transforms/feed.rs"),
+    include_str!("../transforms/feed_ui.rs"),
     include_str!("../transforms/json_actions.rs"),
     include_str!("../transforms/messaging.rs"),
     include_str!("../transforms/network.rs"),

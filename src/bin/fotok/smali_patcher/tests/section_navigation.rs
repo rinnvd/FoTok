@@ -108,6 +108,17 @@ fn patch_dir_writes_section_navigation_and_grouped_settings() {
         );
         assert_eq!(section_ui.matches(preference_key).count(), 1);
     }
+    for preference_key in [
+        "fotok.feed.hide_buttons",
+        "fotok.feed.hide_music",
+        "fotok.feed.hide_caption",
+    ] {
+        assert!(
+            feed_page.contains(preference_key),
+            "missing feed overlay setting: {preference_key}"
+        );
+        assert_eq!(section_ui.matches(preference_key).count(), 1);
+    }
 
     let lock_setting = feed_page
         .split_once("\"fotok.playback.clear_display_lock\"")
@@ -196,6 +207,8 @@ fn patch_dir_writes_section_navigation_and_grouped_settings() {
     }
 
     assert!(appearance_page.contains("FoTokAppIconUi;->iconCard"));
+    assert!(appearance_page.contains("fotok.appearance.amoled"));
+    assert_eq!(section_ui.matches("fotok.appearance.amoled").count(), 1);
     assert!(!section_ui.contains("FoTokOfflineLimit"));
 
     fs::remove_dir_all(&dir).expect("remove temp smali dir");

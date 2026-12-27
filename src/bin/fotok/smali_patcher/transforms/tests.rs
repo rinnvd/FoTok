@@ -70,6 +70,7 @@ fn standard_pipeline_preserves_transform_order() {
             "remove streak loading dialog",
             "forward streak parameters",
             "disable Tako feed icon",
+            "hide feed overlay elements",
             "start RSS scheduler",
             "bind streak session",
             "register RSS fake messages",

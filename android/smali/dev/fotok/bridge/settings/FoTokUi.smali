@@ -57,6 +57,10 @@
 
     if-eqz p0, :light
 
+    sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+
+    if-eqz v0, :dark_amoled
+
     const/16 p0, 0xf
 
     const/16 v0, 0xf
@@ -66,6 +70,11 @@
     invoke-static {p0, v0, v1}, Ldev/fotok/bridge/FoTokUi;->rgb(III)I
 
     move-result p0
+
+    return p0
+
+    :dark_amoled
+    const/high16 p0, -0x1000000
 
     return p0
 
@@ -101,6 +110,10 @@
 
     if-eqz p0, :light
 
+    sget-boolean v0, Ldev/fotok/bridge/FoTokDynamicColors;->amoled:Z
+
+    if-eqz v0, :dark_amoled_card
+
     const/16 p0, 0x1a
 
     const/16 v0, 0x1a
@@ -112,6 +125,11 @@
     move-result p0
 
     return p0
+
+    :dark_amoled_card
+    const v0, 0x151515
+
+    return v0
 
     :light
     const/16 p0, 0xff

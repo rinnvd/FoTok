@@ -100,7 +100,7 @@ pub(super) fn patch_fotok_dynamic_colors(content: &str) -> TransformResult<'_> {
     )?;
     writeln!(
         patched,
-        "    sget-object v0, {BRIDGE}->resources:Landroid/content/res/Resources;\n    if-nez v0, :enabled\n    return-void\n    :enabled"
+        "    sget-object v0, {BRIDGE}->resources:Landroid/content/res/Resources;\n    if-eqz v0, :enabled\n\n    sget-boolean v0, {BRIDGE}->amoled:Z\n    if-eqz v0, :done\n    :enabled"
     )?;
     writeln!(
         patched,
@@ -116,7 +116,7 @@ pub(super) fn patch_fotok_dynamic_colors(content: &str) -> TransformResult<'_> {
             role.attr
         )?;
     }
-    patched.push_str("    return-void\n.end method\n");
+    patched.push_str("    :done\n    return-void\n.end method\n");
     Ok((patched.into(), count))
 }
 

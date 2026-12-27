@@ -904,6 +904,18 @@ const FOTOK_DYNAMIC_COLORS_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/appearance/colors/FoTokDynamicColors.smali"
 ));
+const FOTOK_AMOLED_SMALI: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/android/smali/dev/fotok/bridge/appearance/colors/FoTokAmoled.smali"
+));
+const FOTOK_FEED_OVERLAY_SMALI: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/android/smali/dev/fotok/bridge/feed/FoTokFeedOverlay.smali"
+));
+const FOTOK_FEED_OVERLAY_PREDRAW_SMALI: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/android/smali/dev/fotok/bridge/feed/FoTokFeedOverlay$PreDraw.smali"
+));
 const FOTOK_UI_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/settings/FoTokUi.smali"
@@ -1426,6 +1438,12 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
     ("FoTokColorResetClick.smali", FOTOK_COLOR_RESET_CLICK_SMALI),
     ("FoTokColorUi.smali", FOTOK_COLOR_UI_SMALI),
     ("FoTokDynamicColors.smali", FOTOK_DYNAMIC_COLORS_SMALI),
+    ("FoTokAmoled.smali", FOTOK_AMOLED_SMALI),
+    ("FoTokFeedOverlay.smali", FOTOK_FEED_OVERLAY_SMALI),
+    (
+        "FoTokFeedOverlay$PreDraw.smali",
+        FOTOK_FEED_OVERLAY_PREDRAW_SMALI,
+    ),
     (
         "FoTokPaletteStyleClick.smali",
         include_str!(

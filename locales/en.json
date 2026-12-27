@@ -400,5 +400,14 @@
     "appearance.color.reset_done": "Color reset",
     "appearance.color.saved": "Color saved",
     "deleted_messages.preview.live": "LIVE"
+,
+    "appearance.amoled.title": "AMOLED theme*",
+    "appearance.amoled.description": "Pure black background and TikTok's dark theme; requires restarting TikTok",
+    "feed.hide_buttons.title": "Hide side buttons",
+    "feed.hide_buttons.description": "Avatar, like, comment, favorite, and share",
+    "feed.hide_music.title": "Hide music disc",
+    "feed.hide_music.description": "Rotating sound disc at the bottom right",
+    "feed.hide_caption.title": "Hide author and caption",
+    "feed.hide_caption.description": "Author name, caption, music title, and genre over the video"
   }
 }

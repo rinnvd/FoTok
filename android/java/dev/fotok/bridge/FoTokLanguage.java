@@ -412,6 +412,14 @@ public final class FoTokLanguage {
     {"Цвет сброшен", "Color reset", "Warna diatur ulang"},
     {"Цвет сохранен", "Color saved", "Warna disimpan"},
     {"Эфир", "LIVE", "LIVE"},
+    {"Тема AMOLED*", "AMOLED theme*", "Tema AMOLED*"},
+    {"Чистый чёрный фон и тёмная тема TikTok; нужен перезапуск TikTok", "Pure black background and TikTok's dark theme; requires restarting TikTok", "Latar hitam pekat dan tema gelap TikTok; perlu memulai ulang TikTok"},
+    {"Скрыть кнопки справа", "Hide side buttons", "Sembunyikan tombol samping"},
+    {"Аватар, лайк, комментарии, избранное и отправка", "Avatar, like, comment, favorite, and share", "Avatar, suka, komentar, favorit, dan bagikan"},
+    {"Скрыть диск музыки", "Hide music disc", "Sembunyikan piringan musik"},
+    {"Крутящийся диск звука справа внизу", "Rotating sound disc at the bottom right", "Piringan suara berputar di kanan bawah"},
+    {"Скрыть автора и подпись", "Hide author and caption", "Sembunyikan penulis dan caption"},
+    {"Имя автора, подпись, музыку и жанр поверх видео", "Author name, caption, music title, and genre over the video", "Nama penulis, caption, judul musik, dan genre di atas video"},
   };
 
   private static final String[][] RUSSIAN_TEXT = {

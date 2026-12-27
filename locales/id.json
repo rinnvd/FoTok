@@ -400,5 +400,14 @@
     "appearance.color.reset_done": "Warna diatur ulang",
     "appearance.color.saved": "Warna disimpan",
     "deleted_messages.preview.live": "LIVE"
+,
+    "appearance.amoled.title": "Tema AMOLED*",
+    "appearance.amoled.description": "Latar hitam pekat dan tema gelap TikTok; perlu memulai ulang TikTok",
+    "feed.hide_buttons.title": "Sembunyikan tombol samping",
+    "feed.hide_buttons.description": "Avatar, suka, komentar, favorit, dan bagikan",
+    "feed.hide_music.title": "Sembunyikan piringan musik",
+    "feed.hide_music.description": "Piringan suara berputar di kanan bawah",
+    "feed.hide_caption.title": "Sembunyikan penulis dan caption",
+    "feed.hide_caption.description": "Nama penulis, caption, judul musik, dan genre di atas video"
   }
 }

@@ -186,6 +186,8 @@
 
     invoke-static {v0}, Ldev/fotok/bridge/FoTokInitProvider;->initializeSystemTheme(Landroid/content/Context;)V
 
+    invoke-static {v0}, Ldev/fotok/bridge/FoTokAmoled;->applyDarkMode(Landroid/content/Context;)V
+
     invoke-static {v0}, Ldev/fotok/bridge/FoTokCountOverride;->init(Landroid/content/Context;)V
 
     invoke-static {v0}, Ldev/fotok/bridge/FoTokCrashHandler;->install(Landroid/content/Context;)V

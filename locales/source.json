@@ -395,5 +395,14 @@
     "appearance.color.reset_done": "Цвет сброшен",
     "appearance.color.saved": "Цвет сохранен",
     "deleted_messages.preview.live": "Эфир"
+,
+    "appearance.amoled.title": "Тема AMOLED*",
+    "appearance.amoled.description": "Чистый чёрный фон и тёмная тема TikTok; нужен перезапуск TikTok",
+    "feed.hide_buttons.title": "Скрыть кнопки справа",
+    "feed.hide_buttons.description": "Аватар, лайк, комментарии, избранное и отправка",
+    "feed.hide_music.title": "Скрыть диск музыки",
+    "feed.hide_music.description": "Крутящийся диск звука справа внизу",
+    "feed.hide_caption.title": "Скрыть автора и подпись",
+    "feed.hide_caption.description": "Имя автора, подпись, музыку и жанр поверх видео"
   }
 }

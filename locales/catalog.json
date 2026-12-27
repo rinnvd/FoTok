@@ -393,7 +393,15 @@
     "camera.front",
     "appearance.color.reset_done",
     "appearance.color.saved",
-    "deleted_messages.preview.live"
+    "deleted_messages.preview.live",
+    "appearance.amoled.title",
+    "appearance.amoled.description",
+    "feed.hide_buttons.title",
+    "feed.hide_buttons.description",
+    "feed.hide_music.title",
+    "feed.hide_music.description",
+    "feed.hide_caption.title",
+    "feed.hide_caption.description"
   ],
   "english_source": [
     "common.cancel",
