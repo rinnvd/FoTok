@@ -81,18 +81,18 @@ pub(in crate::smali_patcher) fn patch_fotok_feed_overlay(content: &str) -> Trans
         .captures(method)
         .context("feed overlay target has no register directive")?;
     let count = registers["count"].parse::<usize>()?;
-    let has_local = if &registers[1] == "locals" {
-        count >= 1
+    let has_locals = if &registers[1] == "locals" {
+        count >= 2
     } else {
-        count >= 3
+        count >= 4
     };
-    if !has_local {
-        bail!("feed overlay target {descriptor} has no local scratch register");
+    if !has_locals {
+        bail!("feed overlay target {descriptor} has no local scratch registers");
     }
 
     let entry = method_entry_offset(method, "feed overlay onViewCreated")?;
     let hook = format!(
-        "\n\n    {MARKER}\n    const-string v0, \"{kind}\"\n\n    invoke-static {{p1, v0}}, {BRIDGE}\n"
+        "\n\n    {MARKER}\n    const-string v1, \"{kind}\"\n\n    move-object/from16 v0, p1\n\n    invoke-static {{v0, v1}}, {BRIDGE}\n"
     );
     let mut patched_method = String::with_capacity(method.len() + hook.len());
     patched_method.push_str(&method[..entry]);
@@ -126,7 +126,8 @@ mod tests {
         let (patched, count) = patch_fotok_feed_overlay(&input).unwrap();
         assert_eq!(count, 1);
         assert!(patched.contains("# FOTOK_FEED_OVERLAY"));
-        assert!(patched.contains("const-string v0, \"buttons\""));
+        assert!(patched.contains("const-string v1, \"buttons\""));
+        assert!(patched.contains("move-object/from16 v0, p1"));
         assert!(patched.contains(BRIDGE));
         assert!(
             patched.find(BRIDGE).unwrap()
@@ -143,7 +144,7 @@ mod tests {
             let input = source(descriptor, "    return-void");
             let (patched, count) = patch_fotok_feed_overlay(&input).unwrap();
             assert_eq!(count, 1, "descriptor {descriptor}");
-            assert!(patched.contains(&format!("const-string v0, \"{kind}\"")));
+            assert!(patched.contains(&format!("const-string v1, \"{kind}\"")));
         }
     }
 
