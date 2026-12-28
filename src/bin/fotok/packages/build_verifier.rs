@@ -90,10 +90,7 @@ const STICKER_FORMAT_CLICK_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokStickerFormat
 const STICKER_TRANSCODER_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokStickerTranscoder;";
 const STICKER_ANIMATION_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokStickerAnimation;";
 const STICKER_GIF_ENCODER_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokGifEncoder;";
-const STICKER_GIF_BIT_WRITER_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokGifEncoder$BitWriter;";
-const STICKER_GIF_COLOR_BOX_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokGifEncoder$ColorBox;";
-const STICKER_GIF_COLOR_POINT_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokGifEncoder$ColorPoint;";
-const STICKER_GIF_PALETTE_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokGifEncoder$Palette;";
+const STICKER_GIF_ENCODE_FRAME_METHOD: &[u8] = b"encodeFrame";
 const STICKER_VIDEO_ENCODER_CLASS: &[u8] = b"Ldev/fotok/bridge/FoTokVideoEncoder;";
 const STICKER_VIDEO_ENCODER_STATE_CLASS: &[u8] =
     b"Ldev/fotok/bridge/FoTokVideoEncoder$EncoderState;";
@@ -1271,10 +1268,7 @@ impl DexSignals {
                 && contains_bytes(bytes, STICKER_TRANSCODER_CLASS)
                 && contains_bytes(bytes, STICKER_ANIMATION_CLASS)
                 && contains_bytes(bytes, STICKER_GIF_ENCODER_CLASS)
-                && contains_bytes(bytes, STICKER_GIF_BIT_WRITER_CLASS)
-                && contains_bytes(bytes, STICKER_GIF_COLOR_BOX_CLASS)
-                && contains_bytes(bytes, STICKER_GIF_COLOR_POINT_CLASS)
-                && contains_bytes(bytes, STICKER_GIF_PALETTE_CLASS)
+                && contains_bytes(bytes, STICKER_GIF_ENCODE_FRAME_METHOD)
                 && contains_bytes(bytes, STICKER_VIDEO_ENCODER_CLASS)
                 && contains_bytes(bytes, STICKER_VIDEO_ENCODER_STATE_CLASS)
                 && contains_bytes(bytes, STICKER_DOWNLOAD_APPEND_METHOD)
@@ -1784,10 +1778,6 @@ Ldev/fotok/bridge/FoTokStickerFormatClick; \
 Ldev/fotok/bridge/FoTokStickerTranscoder; \
 Ldev/fotok/bridge/FoTokStickerAnimation; \
 Ldev/fotok/bridge/FoTokGifEncoder; \
-Ldev/fotok/bridge/FoTokGifEncoder$BitWriter; \
-Ldev/fotok/bridge/FoTokGifEncoder$ColorBox; \
-Ldev/fotok/bridge/FoTokGifEncoder$ColorPoint; \
-Ldev/fotok/bridge/FoTokGifEncoder$Palette; \
 Ldev/fotok/bridge/FoTokVideoEncoder; \
 Ldev/fotok/bridge/FoTokVideoEncoder$EncoderState; \
 appendDownloadAction start wrap attach \
@@ -1797,7 +1787,7 @@ Landroid/graphics/Bitmap$CompressFormat; \
 Landroid/media/MediaCodec; Landroid/media/MediaMuxer; \
 Lcom/ss/android/ugc/aweme/base/model/UrlModel; \
 getUrlList Sticker CDN candidate failed fotok.sticker.animated_format \
-fotok.sticker.download_format fotok.sticker.static_format GIF89a \
+fotok.sticker.download_format fotok.sticker.static_format GIF89a encodeFrame \
 copy_comment_json fotok.comment.v1",
         );
         let host = DexSignals::scan(
@@ -2812,9 +2802,9 @@ Ldev/fotok/bridge/FoTokNativeJsonActions; appendMessageAction",
                 "FoTok sticker-download bridge definitions",
             ),
             (
-                "bridge-gif-adaptive-palette",
+                "bridge-gif-native-encoder",
                 "classes3.dex",
-                b"Ldev/fotok/bridge/FoTokGifEncoder$Palette;",
+                b"encodeFrame",
                 "FoTok sticker-download bridge definitions",
             ),
             (

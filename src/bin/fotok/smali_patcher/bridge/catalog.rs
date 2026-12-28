@@ -360,22 +360,6 @@ const FOTOK_GIF_ENCODER_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/stickers/FoTokGifEncoder.smali"
 ));
-const FOTOK_GIF_ENCODER_BIT_WRITER_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/stickers/FoTokGifEncoder$BitWriter.smali"
-));
-const FOTOK_GIF_ENCODER_COLOR_BOX_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/stickers/FoTokGifEncoder$ColorBox.smali"
-));
-const FOTOK_GIF_ENCODER_COLOR_POINT_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/stickers/FoTokGifEncoder$ColorPoint.smali"
-));
-const FOTOK_GIF_ENCODER_PALETTE_SMALI: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/android/smali/dev/fotok/bridge/stickers/FoTokGifEncoder$Palette.smali"
-));
 const FOTOK_VIDEO_ENCODER_SMALI: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/android/smali/dev/fotok/bridge/stickers/FoTokVideoEncoder.smali"
@@ -1077,22 +1061,6 @@ pub(in crate::smali_patcher) const BRIDGE_SMALI_FILES: &[(&str, &str)] = &[
     ),
     ("FoTokStickerAnimation.smali", FOTOK_STICKER_ANIMATION_SMALI),
     ("FoTokGifEncoder.smali", FOTOK_GIF_ENCODER_SMALI),
-    (
-        "FoTokGifEncoder$BitWriter.smali",
-        FOTOK_GIF_ENCODER_BIT_WRITER_SMALI,
-    ),
-    (
-        "FoTokGifEncoder$ColorBox.smali",
-        FOTOK_GIF_ENCODER_COLOR_BOX_SMALI,
-    ),
-    (
-        "FoTokGifEncoder$ColorPoint.smali",
-        FOTOK_GIF_ENCODER_COLOR_POINT_SMALI,
-    ),
-    (
-        "FoTokGifEncoder$Palette.smali",
-        FOTOK_GIF_ENCODER_PALETTE_SMALI,
-    ),
     ("FoTokVideoEncoder.smali", FOTOK_VIDEO_ENCODER_SMALI),
     (
         "FoTokVideoEncoder$EncoderState.smali",
@@ -1495,6 +1463,10 @@ pub(in crate::smali_patcher) const OBSOLETE_BRIDGE_SMALI_FILES: &[&str] = &[
     "FoTokGameScoreContinuation.smali",
     "FoTokGameScoreRunClick.smali",
     "FoTokGameScoreRunnable.smali",
+    "FoTokGifEncoder$BitWriter.smali",
+    "FoTokGifEncoder$ColorBox.smali",
+    "FoTokGifEncoder$ColorPoint.smali",
+    "FoTokGifEncoder$Palette.smali",
     "FoTokIconPackApplyRunnable.smali",
     "FoTokIconPackDeleteClick.smali",
     "FoTokMenuIcon.smali",

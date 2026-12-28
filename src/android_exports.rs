@@ -198,6 +198,43 @@ pub extern "system" fn Java_dev_fotok_bridge_FoTokShareLinks_directNative(
 }
 
 #[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_fotok_bridge_FoTokGifEncoder_encodeFrame(
+    env: JNIEnv,
+    _class: JClass,
+    pixels: JIntArray,
+    width: jint,
+    height: jint,
+    duration_ms: jint,
+) -> jbyteArray {
+    if pixels.is_null() || width <= 0 || height <= 0 {
+        return ptr::null_mut();
+    }
+    let (Ok(width), Ok(height)) = (usize::try_from(width), usize::try_from(height)) else {
+        return ptr::null_mut();
+    };
+    let Some(expected) = width.checked_mul(height) else {
+        return ptr::null_mut();
+    };
+    let Ok(length) = env.get_array_length(&pixels) else {
+        return ptr::null_mut();
+    };
+    if usize::try_from(length).ok() != Some(expected) {
+        return ptr::null_mut();
+    }
+    let mut data = vec![0_i32; expected];
+    if env.get_int_array_region(&pixels, 0, &mut data).is_err() {
+        return ptr::null_mut();
+    }
+    let Some(output) = crate::bridge::gif::encode_frame(&data, width, height, duration_ms) else {
+        return ptr::null_mut();
+    };
+    match env.byte_array_from_slice(&output) {
+        Ok(output) => output.into_raw(),
+        Err(_) => ptr::null_mut(),
+    }
+}
+
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_dev_fotok_bridge_FoTokPaletteTable_specialize(
     mut env: JNIEnv,
     _class: JClass,

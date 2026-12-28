@@ -73,14 +73,10 @@ fn write_bridge_smali_writes_standalone_bridge_root() {
     assert!(bridge_dir.join("FoTokStickerTranscoder.smali").is_file());
     assert!(bridge_dir.join("FoTokStickerAnimation.smali").is_file());
     assert!(bridge_dir.join("FoTokGifEncoder.smali").is_file());
-    assert!(bridge_dir.join("FoTokGifEncoder$BitWriter.smali").is_file());
-    assert!(bridge_dir.join("FoTokGifEncoder$ColorBox.smali").is_file());
-    assert!(
-        bridge_dir
-            .join("FoTokGifEncoder$ColorPoint.smali")
-            .is_file()
-    );
-    assert!(bridge_dir.join("FoTokGifEncoder$Palette.smali").is_file());
+    assert!(!bridge_dir.join("FoTokGifEncoder$BitWriter.smali").exists());
+    assert!(!bridge_dir.join("FoTokGifEncoder$ColorBox.smali").exists());
+    assert!(!bridge_dir.join("FoTokGifEncoder$ColorPoint.smali").exists());
+    assert!(!bridge_dir.join("FoTokGifEncoder$Palette.smali").exists());
     assert!(bridge_dir.join("FoTokVideoEncoder.smali").is_file());
     assert!(
         bridge_dir

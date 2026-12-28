@@ -222,13 +222,6 @@ fn sticker_download_bridge_exports_the_selected_real_media_format() {
         .expect("read sticker animation bridge");
     let gif_encoder = fs::read_to_string(bridge_path("stickers/FoTokGifEncoder.smali"))
         .expect("read GIF encoder bridge");
-    let gif_palette = fs::read_to_string(bridge_path("stickers/FoTokGifEncoder$Palette.smali"))
-        .expect("read GIF adaptive palette bridge");
-    let gif_color_box = fs::read_to_string(bridge_path("stickers/FoTokGifEncoder$ColorBox.smali"))
-        .expect("read GIF color box bridge");
-    let gif_color_point =
-        fs::read_to_string(bridge_path("stickers/FoTokGifEncoder$ColorPoint.smali"))
-            .expect("read GIF color point bridge");
     let video_encoder = fs::read_to_string(bridge_path("stickers/FoTokVideoEncoder.smali"))
         .expect("read video encoder bridge");
 
@@ -302,12 +295,9 @@ Lcom/ss/android/ugc/aweme/base/model/UrlModel;)V"
     assert!(animation.contains("\"renderFrame\""));
     assert!(gif_encoder.contains("\"GIF89a\""));
     assert!(gif_encoder.contains("\"NETSCAPE2.0\""));
-    assert!(gif_encoder.contains("FoTokGifEncoder$Palette;->create"));
-    assert!(gif_encoder.contains("const/16 v0, 0x87"));
-    assert!(gif_palette.contains("FoTokGifEncoder$ColorBox;->split"));
-    assert!(gif_palette.contains("->distribute([I[III)V"));
-    assert!(gif_color_box.contains(".method public averageColor()I"));
-    assert!(gif_color_point.contains(".method public channel(I)I"));
+    assert!(gif_encoder.contains(".method private static native encodeFrame([IIII)[B"));
+    assert!(gif_encoder.contains("FoTokGifEncoder;->encodeFrame([IIII)[B"));
+    assert!(!gif_encoder.contains("FoTokGifEncoder$Palette"));
     assert!(video_encoder.contains("\"video/avc\""));
     assert!(video_encoder.contains("\"video/x-vnd.on2.vp8\""));
     assert!(video_encoder.contains("Landroid/media/MediaCodec;->createEncoderByType"));
