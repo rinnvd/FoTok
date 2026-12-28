@@ -2,6 +2,10 @@
 .super Ljava/lang/Object;
 .source "FoTokAbOverrides.java"
 
+.field private static volatile cachedContext:Landroid/content/Context;
+
+.field private static volatile cachedPrefs:Landroid/content/SharedPreferences;
+
 .method private constructor <init>()V
     .registers 1
 
@@ -222,6 +226,10 @@
 .method private static context()Landroid/content/Context;
     .registers 5
 
+    sget-object v0, Ldev/fotok/bridge/FoTokAbOverrides;->cachedContext:Landroid/content/Context;
+
+    if-eqz v0, :return_cached
+
     const/4 v0, 0x0
 
     :try_start_1
@@ -259,6 +267,11 @@
     :try_end_20
     .catchall {:try_start_1 .. :try_end_20} :catchall_21
 
+    if-eqz v0, :return_cached
+
+    sput-object v0, Ldev/fotok/bridge/FoTokAbOverrides;->cachedContext:Landroid/content/Context;
+
+    :return_cached
     return-object v0
 
     :catchall_21
@@ -1522,6 +1535,10 @@
 .method private static prefs()Landroid/content/SharedPreferences;
     .registers 3
 
+    sget-object v0, Ldev/fotok/bridge/FoTokAbOverrides;->cachedPrefs:Landroid/content/SharedPreferences;
+
+    if-eqz v0, :return_prefs
+
     invoke-static {}, Ldev/fotok/bridge/FoTokAbOverrides;->context()Landroid/content/Context;
 
     move-result-object v0
@@ -1536,6 +1553,9 @@
 
     move-result-object v0
 
+    sput-object v0, Ldev/fotok/bridge/FoTokAbOverrides;->cachedPrefs:Landroid/content/SharedPreferences;
+
+    :return_prefs
     return-object v0
 
     :none

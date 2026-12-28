@@ -2,6 +2,10 @@
 .super Ljava/lang/Object;
 .source "FoTokRegion.java"
 
+.field private static volatile cachedContext:Landroid/content/Context;
+
+.field private static volatile cachedPrefs:Landroid/content/SharedPreferences;
+
 .field private static volatile runtimeRegion:Ljava/lang/String;
 
 .method static constructor <clinit>()V
@@ -27,7 +31,10 @@
 .method private static context()Landroid/content/Context;
     .registers 5
 
-    .line 66
+    sget-object v0, Ldev/fotok/bridge/FoTokRegion;->cachedContext:Landroid/content/Context;
+
+    if-eqz v0, :return_cached
+
     const/4 v0, 0x0
 
     :try_start_1
@@ -37,7 +44,6 @@
 
     move-result-object v1
 
-    .line 67
     const-string v2, "currentApplication"
 
     const/4 v3, 0x0
@@ -48,14 +54,12 @@
 
     move-result-object v1
 
-    .line 68
     new-array v2, v3, [Ljava/lang/Object;
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 69
     instance-of v2, v1, Landroid/app/Application;
 
     if-eqz v2, :cond_21
@@ -68,19 +72,20 @@
     :try_end_20
     .catchall {:try_start_1 .. :try_end_20} :catchall_22
 
+    if-nez v0, :return_cached
+
+    sput-object v0, Ldev/fotok/bridge/FoTokRegion;->cachedContext:Landroid/content/Context;
+
+    :return_cached
     return-object v0
 
-    .line 71
     :cond_21
-    goto :goto_23
-
-    .line 70
-    :catchall_22
-    move-exception v1
-
-    .line 72
     :goto_23
     return-object v0
+
+    :catchall_22
+    move-exception v1
+    goto :goto_23
 .end method
 
 .method private static enabled()Z
@@ -1110,16 +1115,22 @@
 .method private static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .registers 3
 
-    .line 61
-    const-string v0, "fotok"
+    sget-object v0, Ldev/fotok/bridge/FoTokRegion;->cachedPrefs:Landroid/content/SharedPreferences;
 
-    const/4 v1, 0x0
+    if-eqz v0, :return_prefs
 
-    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    const-string v1, "fotok"
 
-    move-result-object p0
+    const/4 v2, 0x0
 
-    return-object p0
+    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    sput-object v0, Ldev/fotok/bridge/FoTokRegion;->cachedPrefs:Landroid/content/SharedPreferences;
+
+    :return_prefs
+    return-object v0
 .end method
 
 .method private static region()Ljava/lang/String;

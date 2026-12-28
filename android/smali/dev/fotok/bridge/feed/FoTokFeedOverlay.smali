@@ -24,6 +24,17 @@
 
 .field private static final INSTANCE:Ldev/fotok/bridge/FoTokFeedOverlay; = null
 
+.field private static final LISTENERS:Ljava/util/WeakHashMap; = null
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroid/view/View;",
+            "Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final MUSIC:Ljava/lang/String; = "music"
 
 .field private static final OURS:Ljava/util/WeakHashMap; = null
@@ -83,6 +94,12 @@
 
     sput-object v0, Ldev/fotok/bridge/FoTokFeedOverlay;->OURS:Ljava/util/WeakHashMap;
 
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Ldev/fotok/bridge/FoTokFeedOverlay;->LISTENERS:Ljava/util/WeakHashMap;
+
     return-void
 .end method
 
@@ -104,14 +121,75 @@
     return p0
 .end method
 
+.method private static anyWanted()Z
+    .registers 1
+
+    sget-boolean v0, Ldev/fotok/bridge/FoTokFeedOverlay;->buttons:Z
+
+    if-nez v0, :cond_f
+
+    sget-boolean v0, Ldev/fotok/bridge/FoTokFeedOverlay;->music:Z
+
+    if-nez v0, :cond_f
+
+    sget-boolean v0, Ldev/fotok/bridge/FoTokFeedOverlay;->caption:Z
+
+    if-eqz v0, :cond_d
+
+    goto :goto_f
+
+    :cond_d
+    const/4 v0, 0x0
+
+    goto :goto_10
+
+    :cond_f
+    :goto_f
+    const/4 v0, 0x1
+
+    :goto_10
+    return v0
+.end method
+
+.method private static attach(Landroid/view/View;)V
+    .registers 3
+
+    sget-object v0, Ldev/fotok/bridge/FoTokFeedOverlay;->LISTENERS:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    return-void
+
+    :cond_9
+    new-instance v0, Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;
+
+    invoke-direct {v0, p0}, Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;-><init>(Landroid/view/View;)V
+
+    sget-object v1, Ldev/fotok/bridge/FoTokFeedOverlay;->LISTENERS:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {p0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
+
+    return-void
+.end method
+
 .method public static bind(Landroid/view/View;Ljava/lang/String;)V
     .registers 3
 
-    if-eqz p0, :cond_39
+    if-eqz p0, :cond_33
 
     if-nez p1, :cond_5
 
-    goto :goto_39
+    goto :goto_33
 
     :cond_5
     const-string v0, "buttons"
@@ -147,27 +225,53 @@
 
     invoke-virtual {v0, p0, p1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object p1
+    invoke-static {}, Ldev/fotok/bridge/FoTokFeedOverlay;->anyWanted()Z
 
-    if-nez p1, :cond_35
+    move-result p1
 
-    invoke-virtual {p0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+    if-eqz p1, :cond_2f
 
-    move-result-object p1
+    invoke-static {p0}, Ldev/fotok/bridge/FoTokFeedOverlay;->attach(Landroid/view/View;)V
 
-    new-instance v0, Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;
-
-    invoke-direct {v0, p0}, Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;-><init>(Landroid/view/View;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
-
-    :cond_35
+    :cond_2f
     invoke-static {p0}, Ldev/fotok/bridge/FoTokFeedOverlay;->enforce(Landroid/view/View;)Z
 
     return-void
 
-    :cond_39
-    :goto_39
+    :cond_33
+    :goto_33
+    return-void
+.end method
+
+.method private static detach(Landroid/view/View;)V
+    .registers 3
+
+    sget-object v0, Ldev/fotok/bridge/FoTokFeedOverlay;->LISTENERS:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ldev/fotok/bridge/FoTokFeedOverlay$PreDraw;
+
+    if-nez v0, :cond_b
+
+    return-void
+
+    :cond_b
+    invoke-virtual {p0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/view/ViewTreeObserver;->isAlive()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_18
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewTreeObserver;->removeOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
+
+    :cond_18
     return-void
 .end method
 
@@ -406,84 +510,91 @@
 .end method
 
 .method private static refresh()V
-    .registers 2
+    .registers 3
 
-    new-instance v0, Ljava/util/ArrayList;
+    invoke-static {}, Ldev/fotok/bridge/FoTokFeedOverlay;->anyWanted()Z
 
-    sget-object v1, Ldev/fotok/bridge/FoTokFeedOverlay;->PARTS:Ljava/util/WeakHashMap;
+    move-result v0
 
-    invoke-virtual {v1}, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
+    new-instance v1, Ljava/util/ArrayList;
 
-    move-result-object v1
+    sget-object v2, Ldev/fotok/bridge/FoTokFeedOverlay;->PARTS:Ljava/util/WeakHashMap;
 
-    invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    invoke-virtual {v2}, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    move-result-object v2
 
-    move-result-object v0
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    :goto_f
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_21
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    check-cast v1, Landroid/view/View;
+    :goto_13
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
-    if-eqz v1, :cond_20
+    move-result v2
 
-    invoke-static {v1}, Ldev/fotok/bridge/FoTokFeedOverlay;->enforce(Landroid/view/View;)Z
+    if-eqz v2, :cond_2f
 
-    :cond_20
-    goto :goto_f
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    :cond_21
+    move-result-object v2
+
+    check-cast v2, Landroid/view/View;
+
+    if-nez v2, :cond_22
+
+    goto :goto_13
+
+    :cond_22
+    if-eqz v0, :cond_28
+
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokFeedOverlay;->attach(Landroid/view/View;)V
+
+    goto :goto_2b
+
+    :cond_28
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokFeedOverlay;->detach(Landroid/view/View;)V
+
+    :goto_2b
+    invoke-static {v2}, Ldev/fotok/bridge/FoTokFeedOverlay;->enforce(Landroid/view/View;)Z
+
+    goto :goto_13
+
+    :cond_2f
     return-void
 .end method
 
 .method private static wanted(Ljava/lang/String;)Z
     .registers 2
 
-    sget-boolean v0, Ldev/fotok/bridge/FoTokFeedOverlay;->enabled:Z
-
-    if-nez v0, :cond_6
-
-    const/4 p0, 0x0
-
-    return p0
-
-    :cond_6
     const-string v0, "buttons"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_11
+    if-eqz v0, :cond_b
 
     sget-boolean p0, Ldev/fotok/bridge/FoTokFeedOverlay;->buttons:Z
 
     return p0
 
-    :cond_11
+    :cond_b
     const-string v0, "music"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_1c
+    if-eqz p0, :cond_16
 
     sget-boolean p0, Ldev/fotok/bridge/FoTokFeedOverlay;->music:Z
 
     return p0
 
-    :cond_1c
+    :cond_16
     sget-boolean p0, Ldev/fotok/bridge/FoTokFeedOverlay;->caption:Z
 
     return p0

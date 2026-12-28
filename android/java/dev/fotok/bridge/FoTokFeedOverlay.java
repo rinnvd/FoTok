@@ -22,6 +22,7 @@ public final class FoTokFeedOverlay
   private static final FoTokFeedOverlay INSTANCE = new FoTokFeedOverlay();
   private static final WeakHashMap<View, String> PARTS = new WeakHashMap<>();
   private static final WeakHashMap<View, Boolean> OURS = new WeakHashMap<>();
+  private static final WeakHashMap<View, PreDraw> LISTENERS = new WeakHashMap<>();
   private static SharedPreferences prefs;
   private static boolean enabled;
   private static boolean buttons;
@@ -38,8 +39,9 @@ public final class FoTokFeedOverlay
       return;
     }
     ensurePrefs(view);
-    if (PARTS.put(view, kind) == null) {
-      view.getViewTreeObserver().addOnPreDrawListener(new PreDraw(view));
+    PARTS.put(view, kind);
+    if (anyWanted()) {
+      attach(view);
     }
     enforce(view);
   }
@@ -84,18 +86,46 @@ public final class FoTokFeedOverlay
   }
 
   private static void refresh() {
+    boolean active = anyWanted();
     ArrayList<View> views = new ArrayList<>(PARTS.keySet());
     for (View view : views) {
-      if (view != null) {
-        enforce(view);
+      if (view == null) {
+        continue;
       }
+      if (active) {
+        attach(view);
+      } else {
+        detach(view);
+      }
+      enforce(view);
     }
   }
 
-  private static boolean wanted(String kind) {
-    if (!enabled) {
-      return false;
+  private static void attach(View view) {
+    if (LISTENERS.containsKey(view)) {
+      return;
     }
+    PreDraw listener = new PreDraw(view);
+    LISTENERS.put(view, listener);
+    view.getViewTreeObserver().addOnPreDrawListener(listener);
+  }
+
+  private static void detach(View view) {
+    PreDraw listener = LISTENERS.remove(view);
+    if (listener == null) {
+      return;
+    }
+    ViewTreeObserver observer = view.getViewTreeObserver();
+    if (observer.isAlive()) {
+      observer.removeOnPreDrawListener(listener);
+    }
+  }
+
+  private static boolean anyWanted() {
+    return buttons || music || caption;
+  }
+
+  private static boolean wanted(String kind) {
     if (BUTTONS.equals(kind)) {
       return buttons;
     }

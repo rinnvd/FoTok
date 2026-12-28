@@ -73,8 +73,15 @@ fn feed_overlay_bridge_keeps_java_and_smali_in_sync() {
         read(root.join("android/smali/dev/fotok/bridge/feed/FoTokFeedOverlay$PreDraw.smali"));
     assert!(java.contains("public static void bind(View view, String kind)"));
     assert!(java.contains("implements SharedPreferences.OnSharedPreferenceChangeListener"));
+    assert!(java.contains("private static boolean anyWanted()"));
+    assert!(java.contains("private static void attach(View view)"));
+    assert!(java.contains("private static void detach(View view)"));
+    assert!(java.contains("if (anyWanted())"));
+    assert!(!java.contains("addOnPreDrawListener(new PreDraw(view))"));
     assert!(smali.contains(".method public static bind(Landroid/view/View;Ljava/lang/String;)V"));
     assert!(smali.contains("Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;"));
+    assert!(smali.contains("FoTokFeedOverlay;->attach(Landroid/view/View;)V"));
+    assert!(smali.contains("FoTokFeedOverlay;->detach(Landroid/view/View;)V"));
     assert!(predraw.contains("Landroid/view/ViewTreeObserver$OnPreDrawListener;"));
     assert!(predraw.contains(".method public onPreDraw()Z"));
     for key in [

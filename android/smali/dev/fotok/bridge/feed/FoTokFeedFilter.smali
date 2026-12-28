@@ -2,6 +2,10 @@
 .super Ljava/lang/Object;
 .source "FoTokFeedFilter.java"
 
+.field private static volatile cachedContext:Landroid/content/Context;
+
+.field private static volatile cachedPrefs:Landroid/content/SharedPreferences;
+
 .method private constructor <init>()V
     .registers 1
 
@@ -159,6 +163,10 @@
 .method private static context()Landroid/content/Context;
     .registers 5
 
+    sget-object v0, Ldev/fotok/bridge/FoTokFeedFilter;->cachedContext:Landroid/content/Context;
+
+    if-eqz v0, :return_cached
+
     const/4 v0, 0x0
 
     :try_start_1
@@ -196,6 +204,11 @@
     :try_end_20
     .catchall {:try_start_1 .. :try_end_20} :catchall_21
 
+    if-eqz v0, :return_cached
+
+    sput-object v0, Ldev/fotok/bridge/FoTokFeedFilter;->cachedContext:Landroid/content/Context;
+
+    :return_cached
     return-object v0
 
     :catchall_21
@@ -274,6 +287,10 @@
     const/4 v0, 0x0
 
     :try_start_1
+    sget-object v1, Ldev/fotok/bridge/FoTokFeedFilter;->cachedPrefs:Landroid/content/SharedPreferences;
+
+    if-nez v1, :cached_prefs
+
     invoke-static {}, Ldev/fotok/bridge/FoTokFeedFilter;->context()Landroid/content/Context;
 
     move-result-object v1
@@ -286,6 +303,9 @@
 
     move-result-object v1
 
+    sput-object v1, Ldev/fotok/bridge/FoTokFeedFilter;->cachedPrefs:Landroid/content/SharedPreferences;
+
+    :cached_prefs
     const-string v2, "fotok.enabled"
 
     const/4 v0, 0x1
