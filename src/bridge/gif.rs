@@ -444,7 +444,7 @@ mod tests {
         for y in 0..height {
             for x in 0..width {
                 let index = y * width + x;
-                if (x + y + frame) % 11 == 0 {
+                if (x + y + frame).is_multiple_of(11) {
                     let alpha = ((index * 37) & 0x7f) as u32;
                     pixels[index] = (alpha << 24) as i32;
                     continue;
@@ -452,7 +452,7 @@ mod tests {
                 let red = ((x * 255 / (width - 1) + frame * 29) & 255) as u32;
                 let green = ((y * 255 / (height - 1) + frame * 53) & 255) as u32;
                 let blue = ((x * y * 13 + frame * 97) & 255) as u32;
-                let alpha = if (x * 7 + y * 5 + frame * 3) % 9 == 0 {
+                let alpha = if (x * 7 + y * 5 + frame * 3).is_multiple_of(9) {
                     180_u32
                 } else {
                     255_u32
