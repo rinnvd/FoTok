@@ -54,7 +54,8 @@ Keep FoTok (patched TikTok 48.0.4, single arm64 APK) smaller, leaner, and safer 
 
 ## Pointers
 
-- Repo root: `/root/projects/FoTok`; branch `ci/fork-debug-build`, remote `fork` = `rinnvd/FoTok`; latest commits `7b5a427`, `835aeb3`, `9d3b309`.
+- Repo root: `/root/projects/FoTok`; branch `ci/fork-debug-build`, remote `fork` = `rinnvd/FoTok`; latest commits `b937c4e` (docs), `7b5a427` (code), `835aeb3`.
+- Exported artifacts: `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-7b5a427.apk`, `FoTok-hasil-cek-dan-perbandingan-7b5a427.md`, `handoff.md`, `changelog.md`.
 - CI/artifact scripts: `/tmp/opencode/dl_artifact_parallel.sh`; gh binary `/tmp/opencode/ghbin/gh_2.108.0_linux_arm64/bin/gh`.
 - Device measurement scripts: `/tmp/opencode/compare_latest.sh`, `/tmp/opencode/compare_settings.sh`, `/tmp/opencode/cpu_probe.sh`; outputs `/tmp/opencode/compare-latest.txt`, `compare-settings.txt`, `cpu-probe.txt`.
 - GIF fixtures/test: `tests/fixtures/gif/reference.bin`, `/tmp/opencode/gifbench-rs` (disposable Rust benchmark), `/tmp/opencode/javabench` (disposable Java benchmark).

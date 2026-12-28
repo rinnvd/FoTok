@@ -2,6 +2,13 @@
 
 All agent changes, newest first. Format: date, change, files, evidence, status.
 
+## 2026-12-28 11:30 UTC — Export latest build result table and artifacts
+- **Changed:** Added a check/comparison table document and copied latest APK, `handoff.md`, and `changelog.md` to `/storage/emulated/0/Download/OpenCode/`.
+- **Files:** `/storage/emulated/0/Download/OpenCode/FoTok-hasil-cek-dan-perbandingan-7b5a427.md`, `FoTok-48.0.4-arm64-7b5a427.apk`, `handoff.md`, `changelog.md`.
+- **Why:** User asked to create result/comparison tables and move Changelog, handoff, and APK to the Download/OpenCode directory.
+- **Verified:** Copies and SHA-256 checked after transfer (see target directory).
+- **Status:** verified
+
 ## 2026-12-28 11:00 UTC — Cut off-state CPU/battery hook overhead (verified 11:16 UTC)
 - **Changed:** `FoTokFeedOverlay` only attaches `OnPreDrawListener` while `fotok.feed.hide_buttons` / `hide_music` / `hide_caption` is active; listener removed when disabled, and `FoTokFeedFilter`, `FoTokAbOverrides`, `FoTokRegion` cache `Context`/`SharedPreferences` instead of calling `ActivityThread` reflection per call.
 - **Files:** `android/java/dev/fotok/bridge/FoTokFeedOverlay.java`, `android/smali/dev/fotok/bridge/feed/FoTokFeedOverlay.smali`, `android/smali/dev/fotok/bridge/feed/FoTokFeedOverlay$PreDraw.smali`, `android/smali/dev/fotok/bridge/feed/FoTokFeedFilter.smali`, `android/smali/dev/fotok/bridge/experiments/FoTokAbOverrides.smali`, `android/smali/dev/fotok/bridge/region/FoTokRegion.smali`, `tests/amoled_overlay.rs`, `handoff.md`, `changelog.md`.
