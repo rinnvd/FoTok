@@ -2,6 +2,27 @@
 
 All agent changes, newest first. Format: date, change, files, evidence, status.
 
+## 2026-12-30 04:24 UTC — Verify CI DEX and diagnose update signing
+- **Changed:** Verified the real `classes60.dex` from CI artifact `18210200509` in the isolated Android harness. Re-signed the CI artifact with the local debug key because the CI key was random. Documented that the re-signed APK cannot update the installed FoTok in place. No app data or installed FoTok changed; test package `dev.fotok.mediatest` removed.
+- **Files:** `target/classes60-ci.dex` (extracted from CI artifact), `dist/FoTok-48.0.4-arm64-ec45ab1.apk`, `dist/FoTok-48.0.4-arm64-ec45ab1-local.apk`, `handoff.md`, `changelog.md`.
+- **Why:** Confirm the shipped DEX contains the fix and determine whether an in-place update is possible without data loss.
+- **Verified:** `bash /tmp/opencode/ft-media-test/apk.sh new` with the CI `classes60.dex` → `PASS 4` (ByteVC2→HEVC, HEVC direct, ByteVC2 only fails cleanly, two ByteVC2→HEVC), no test rows left. Re-signed APK verifies v2/v3 with debug cert `a881276a...` and all 26,569 non-`META-INF` entries are byte-identical to the CI artifact (size 616,315,544 B, SHA-256 `42faf79b02184fe0c6d9796989b698783bbbd65f78d68478f7eba96f308f23f2`). Installed APK cert is `6c5542de...`; no matching keystore exists in searched local/sdcard/host locations. `pm uninstall dev.fotok.mediatest` → Success. `shared_prefs/fotok.xml` hash remains `fb0ba715f641f955481652fdd6879caadde96ed10c427f92f058bb0355a2e439`.
+- **Status:** verified (tests and signature mismatch); in-place install blocked pending user decision.
+
+## 2026-12-30 04:16 UTC — Build and sign the corrected downloader
+- **Changed:** Added a second consecutive unsupported variant to the local Android test. Prepared `/tmp/opencode/ft-media-test/install-build.sh` to check installed APK and preference hashes. Built APK artifact `18210200509` from `ec45ab1`.
+- **Files:** `/tmp/opencode/ft-media-test/{Probe.java,apk.sh,verify-build.sh,install-build.sh}`, `target/probe-new.dex`, `handoff.md`, `changelog.md`.
+- **Why:** Verify the retry chain and CI packaging before installing.
+- **Verified:** `bash /tmp/opencode/ft-media-test/apk.sh new` → PASS 4, zero leftover MediaStore test rows. `gh run watch 52674013248 --repo rinnvd/FoTok --interval 30 --exit-status` → 0, build/sign/verify/upload succeeded in 15m58s.
+- **Status:** verified (source fixtures and CI).
+
+## 2026-12-30 04:02 UTC — Publish the download fix to the build branch
+- **Changed:** Pushed `ec45ab1` to `fork/main` and dispatched build `52674013248`. Tested the actual previous `classes60.dex` as a control. Prepared `/tmp/opencode/ft-media-test/verify-build.sh` for the signed artifact.
+- **Files:** `handoff.md`, `changelog.md`, temporary `target/previous-gallery-check.apk`, `target/probe-old.dex`, `target/ft-probe.zip`, `/tmp/opencode/ft-media-test/`.
+- **Why:** Compare the release DEX against the same Android fixtures and require a matching signer before updating.
+- **Verified:** `cargo test --quiet --locked --bin fotok -j 2 -- media_and_feed infrastructure::write_bridge_smali` → 34 passed, 0 failed; `git push fork HEAD:main` → 0. The old release reproduced false success and its test record was deleted. `apksigner verify` for the declared minimum failed (missing JAR signature); SDK 37 `apksigner verify --min-sdk-version 36 --print-certs` verified v3 on the phone's API level. `unzip -lv` showed 61 stored DEX files, 297 compressed libraries, one stored library.
+- **Status:** verified (project tests and prior release control); signed artifact pending.
+
 ## 2026-12-30 03:46 UTC — Prevent false video download success for unsupported tracks
 - **Changed:** Inspect the pending video with MediaMetadataRetriever, discard unreadable attempts and try the next sorted variant. Check the publication update count before indicating success. Added regression checks. No APK packaging changes.
 - **Files:** `android/smali/dev/fotok/bridge/downloads/FoTokMediaDownloadTask.smali`, `FoTokMediaDownloader.smali`, `FoTokMediaVariant.smali`, `src/bin/fotok/smali_patcher/tests/media_and_feed.rs`, `handoff.md`, `changelog.md`. Temporary test harness: `/tmp/opencode/ft-media-test/`, ignored `target/probe*`, `target/ft-probe.zip`.
