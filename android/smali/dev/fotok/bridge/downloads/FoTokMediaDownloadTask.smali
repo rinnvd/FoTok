@@ -14,7 +14,7 @@
 
 .field private final image:Z
 
-.field private final variant:Ldev/fotok/bridge/FoTokMediaVariant;
+.field private variant:Ldev/fotok/bridge/FoTokMediaVariant;
 
 .method constructor <init>(Landroid/content/Context;Ldev/fotok/bridge/FoTokMediaVariant;Z)V
     .registers 5
@@ -418,6 +418,55 @@
     return-object p1
 .end method
 
+.method private hasVideo(Landroid/net/Uri;)Z
+    .registers 5
+
+    # ByteVC2 may be advertised as HEVC, but Android sees only its audio track.
+    new-instance v0, Landroid/media/MediaMetadataRetriever;
+
+    invoke-direct {v0}, Landroid/media/MediaMetadataRetriever;-><init>()V
+
+    :try_video
+    iget-object v1, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->context:Landroid/content/Context;
+
+    invoke-virtual {v0, v1, p1}, Landroid/media/MediaMetadataRetriever;->setDataSource(Landroid/content/Context;Landroid/net/Uri;)V
+
+    # METADATA_KEY_HAS_VIDEO
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/media/MediaMetadataRetriever;->extractMetadata(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "yes"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+    :end_video
+    .catch Ljava/lang/RuntimeException; {:try_video .. :end_video} :unreadable
+    .catchall {:try_video .. :end_video} :release_video
+
+    goto :video_result
+
+    :unreadable
+    move-exception v1
+
+    const/4 v1, 0x0
+
+    :video_result
+    invoke-virtual {v0}, Landroid/media/MediaMetadataRetriever;->release()V
+
+    return v1
+
+    :release_video
+    move-exception v1
+
+    invoke-virtual {v0}, Landroid/media/MediaMetadataRetriever;->release()V
+
+    throw v1
+.end method
+
 .method private publish(Landroid/net/Uri;)V
     .registers 5
 
@@ -454,6 +503,19 @@
 
     invoke-virtual {v1, p1, v0, v2, v2}, Landroid/content/ContentResolver;->update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
+    move-result v0
+
+    if-gtz v0, :published
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "MediaStore did not publish the download"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :published
     return-void
 .end method
 
@@ -555,7 +617,7 @@
 .method public run()V
     .registers 10
 
-    nop
+    :try_variant
 
     iget-object v0, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->variant:Ldev/fotok/bridge/FoTokMediaVariant;
 
@@ -727,6 +789,21 @@
     nop
 
     :try_start_7a
+    iget-boolean v4, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->image:Z
+
+    if-nez v4, :publish_media
+
+    iget-boolean v4, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->audio:Z
+
+    if-nez v4, :publish_media
+
+    invoke-direct {p0, v3}, Ldev/fotok/bridge/FoTokMediaDownloadTask;->hasVideo(Landroid/net/Uri;)Z
+
+    move-result v4
+
+    if-eqz v4, :unsupported_video
+
+    :publish_media
     invoke-direct {p0, v3}, Ldev/fotok/bridge/FoTokMediaDownloadTask;->publish(Landroid/net/Uri;)V
 
     iget-object v4, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->context:Landroid/content/Context;
@@ -775,6 +852,31 @@
 
     :cond_90
     return-void
+
+    :unsupported_video
+    invoke-direct {p0, v3}, Ldev/fotok/bridge/FoTokMediaDownloadTask;->deleteQuietly(Landroid/net/Uri;)V
+
+    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+
+    # Mirrors carry the same encoding. Retry a different variant with its own filename.
+    iget-object v4, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->variant:Ldev/fotok/bridge/FoTokMediaVariant;
+
+    iget-object v4, v4, Ldev/fotok/bridge/FoTokMediaVariant;->fallback:Ldev/fotok/bridge/FoTokMediaVariant;
+
+    if-eqz v4, :no_video
+
+    iput-object v4, p0, Ldev/fotok/bridge/FoTokMediaDownloadTask;->variant:Ldev/fotok/bridge/FoTokMediaVariant;
+
+    goto/16 :try_variant
+
+    :no_video
+    new-instance v2, Ljava/io/IOException;
+
+    const-string v4, "No Android-readable video track"
+
+    invoke-direct {v2, v4}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    goto/16 :cond_f6
 
     :catchall_91
     move-exception v6

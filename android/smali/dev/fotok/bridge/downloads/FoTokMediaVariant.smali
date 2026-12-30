@@ -8,6 +8,8 @@
 
 .field final details:Ljava/lang/String;
 
+.field fallback:Ldev/fotok/bridge/FoTokMediaVariant;
+
 .field final fileBaseName:Ljava/lang/String;
 
 .field final resolution:I

@@ -1,14 +1,15 @@
 # FoTok handoff
 
-Written: 2026-12-28 11:00 UTC; verification updated 11:16 UTC. Working directory: `/root/projects/FoTok`.
+Updated: 2026-12-30 03:46 UTC. Working directory: `/root/projects/FoTok`.
 Every claim was true when written; re-check branches, CI runs, files, and processes before acting.
 
 ## Goal
 
-Keep FoTok (patched TikTok 48.0.4, single arm64 APK) smaller, leaner, and safer than before: minimize native/Java footprint and startup work, add only low-risk features (AMOLED, hide feed UI), move CPU-heavy deterministic code to the Rust JNI library, and reduce CPU/battery overhead from always-on hooks.
+Fix downloads that report success but appear only in MediaStore Audio. Preserve APK compression, preferences and unrelated features.
 
 ## State of play
 
+- Android 16 reclassified a ByteVC2 MP4 as audio on publication. The HEVC control stayed in Video. Both were inserted as video/mp4 and both had audio first. The previous downloader reproduced the false success in a separate instrumentation APK. The new downloader passed all three local fixture cases; full FoTok CI and live network verification are separate.
 - Done and verified: release profiling (`opt-level="z"`, fat LTO), crash toast main-looper fix, AMOLED theme (with fixed condition inversion), hide feed UI overlay, Rust GIF encoder (`FoTokGifEncoder`), off-state hook overhead reduction (overlay listener gated by active setting; cached context/prefs in `FoTokFeedFilter`, `FoTokAbOverrides`, `FoTokRegion`).
 - Verification for `7b5a427` complete: CI `52278546933` success, APK installed (`lastUpdateTime=2026-12-28 19:07:19`), JNI GIF symbol present, hide UI ON hides caption/music/buttons as before, hide UI OFF restores full overlay, no fatal crash; canonical prefs and `sp_dark_mode=-1` restored.
 - Abandoned/failed attempts (why): AMOLED first build forced all colors black because smali `if-ne`/`if-eqz` checks were inverted; fixed in `e2c0020`. Feed overlay first hook failed APK assembly because `p1` exceeded the 4-bit `invoke-static` register range; fixed with `move-object/from16` in `f60c25a`. GIF test failed CI clippy `manual_is_multiple_of`; fixed with `.is_multiple_of()` in `835aeb3`.
@@ -18,6 +19,7 @@ Keep FoTok (patched TikTok 48.0.4, single arm64 APK) smaller, leaner, and safer 
 
 | Change | Files | Why | Status |
 |---|---|---|---|
+| 2026-12-30 03:46 UTC: validate pending video tracks, retry the next sorted variant, check publication | `android/smali/dev/fotok/bridge/downloads/FoTokMedia{DownloadTask,Downloader,Variant}.smali`, `src/bin/fotok/smali_patcher/tests/media_and_feed.rs`, `handoff.md`, `changelog.md` | ByteVC2 was indexed as audio | verified (isolated Android test) |
 | AMOLED theme + hide feed elements + fixes | `android/smali/dev/fotok/bridge/appearance/colors/FoTokAmoled.smali`, `FoTokDynamicColors.smali`, `settings/FoTokSectionUi.smali`, `settings/FoTokUi.smali`, `startup/FoTokInitProvider.smali`, `FoTokFeedOverlay.java/.smali`, `transforms/feed_ui.rs`, locales, `catalog.rs` | Feature request #4 from TikTokPatchXposed comparison | verified (CI `52153201221`, device test) |
 | Rust GIF encoder via JNI | `src/bridge/gif.rs`, `src/android_exports.rs`, `android/java/.../FoTokGifEncoder.java`, regenerated smali, removed nested encoder smali, catalog/verifier/tests/fixture | Fast Anything showed Java GIF encoding 512×512×30 = 2.16 s elapsed / 2.39 s CPU / 151 MB RSS | verified (CI `52261712717`, host JNI `match=true`) |
 | Release size profile | `Cargo.toml` | User asked shrink with opt-level z/s, LTO, codegen-units=1 | verified (CI `52120722547`; `libfotok.so` 831,320→753,088 B arm64) |
@@ -26,6 +28,7 @@ Keep FoTok (patched TikTok 48.0.4, single arm64 APK) smaller, leaner, and safer 
 
 ## Results and evidence
 
+- `bash /tmp/opencode/ft-media-test/apk.sh old` reproduced an audio row and a video success toast. `apk.sh new` → `PASS 3`: ByteVC2 → HEVC and direct HEVC each left one 720×1280 video/mp4, pending=0; ByteVC2 alone reported failure with no row. The test supplied local MP4s instead of network responses and intercepted toasts. `pm uninstall dev.fotok.mediatest` → Success. No test rows remain. `cargo check --locked --bin fotok --tests -j 2`, `cargo fmt --all -- --check`, `git diff --check` → 0. No preference A/B tests or writes; current preferences differ from the historical backup, which was unavailable.
 - GIF benchmark (host JVM Java old vs Rust native, 512×512×30):
   - Java: Fast Anything `resources` median elapsed 2.160 s, CPU 2.39 s, peak RSS 151.2 MB.
   - Rust: Fast Anything `resources` median elapsed 0.746 s, CPU 0.614 s, peak RSS 12.9 MB.
@@ -48,9 +51,7 @@ Keep FoTok (patched TikTok 48.0.4, single arm64 APK) smaller, leaner, and safer 
 
 ## Next steps
 
-1. Next feature: implement #1 (backup/import/reset/search settings + safe mode + share bug report) per the already-approved design.
-2. Optional: port/optimize `FoTokCommentFilter`; investigate `FoTokCommentTime`/`FoTokPrivacy` context reflection similarly if profiling shows hot.
-3. Optional: longer controlled CPU capture if a stronger FoTok-vs-TikTok battery claim is needed.
+1. Verify the signed APK for the download fix. Leave existing media and preferences intact. No further feature ports requested.
 
 ## Pointers
 

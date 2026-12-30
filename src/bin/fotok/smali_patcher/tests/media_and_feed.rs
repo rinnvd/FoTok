@@ -626,6 +626,18 @@ fn media_download_bridge_rejects_dash_and_uses_media_store() {
     assert!(task.contains("image/jpeg"));
     assert!(task.contains("relative_path"));
     assert!(task.contains("is_pending"));
+    let run = task.split_once(".method public run()V").unwrap().1;
+    let (before_publish, after_publish) = run.split_once("->publish(Landroid/net/Uri;)V").unwrap();
+    assert!(before_publish.contains("->hasVideo(Landroid/net/Uri;)Z"));
+    assert!(!before_publish.contains("FoTokFont;->toast"));
+    assert!(after_publish.contains("FoTokFont;->toast"));
+    assert!(task.contains("MediaMetadataRetriever;->extractMetadata(I)"));
+    assert!(task.contains("MediaStore did not publish the download"));
+    let fallback = run.split_once("\n    :unsupported_video\n").unwrap().1;
+    let retry = fallback.split_once("goto/16 :try_variant").unwrap().0;
+    assert!(retry.contains("->deleteQuietly("));
+    assert!(retry.contains("FoTokMediaVariant;->fallback:"));
+    assert!(downloader.contains("FoTokMediaVariant;->fallback:"));
     assert!(task.contains("Ljava/net/HttpURLConnection;->getResponseCode()I"));
     assert!(task.contains("rejectedContentType"));
     assert!(task.contains("Media response is empty"));

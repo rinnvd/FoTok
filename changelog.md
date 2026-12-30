@@ -2,6 +2,14 @@
 
 All agent changes, newest first. Format: date, change, files, evidence, status.
 
+## 2026-12-30 03:46 UTC — Prevent false video download success for unsupported tracks
+- **Changed:** Inspect the pending video with MediaMetadataRetriever, discard unreadable attempts and try the next sorted variant. Check the publication update count before indicating success. Added regression checks. No APK packaging changes.
+- **Files:** `android/smali/dev/fotok/bridge/downloads/FoTokMediaDownloadTask.smali`, `FoTokMediaDownloader.smali`, `FoTokMediaVariant.smali`, `src/bin/fotok/smali_patcher/tests/media_and_feed.rs`, `handoff.md`, `changelog.md`. Temporary test harness: `/tmp/opencode/ft-media-test/`, ignored `target/probe*`, `target/ft-probe.zip`.
+- **Why:** Publishing identical video/mp4 metadata produced audio/mp4 for ByteVC2 and video/mp4 for HEVC on Android 16. The original downloader reported both as successful video downloads.
+- **Verified:** `smali assemble -j 2 -a 28` → 0. `bash /tmp/opencode/ft-media-test/apk.sh old` → assertion failed as expected; `apk.sh new` → 3/3 passed with real MediaStore and fixture streams. `cargo check --locked --bin fotok --tests -j 2`, `cargo fmt --all -- --check`, `git diff --check` → 0. `pm uninstall dev.fotok.mediatest` → Success. Removed test rows; original files and prefs preserved.
+- **Status:** verified (isolated Android test); full build pending.
+- **Notes:** Direct MIME update was rejected. Shell insert returned no URI; pending rows were located by name. Root deletion lacked package attribution; shell UID cleaned up the two test records. A standalone app_process probe failed due to a missing stub and provider identity; an isolated instrumentation package fixed attribution. SDK aapt2 required QEMU because the native distro aapt2 could not load SDK 36 resources.
+
 ## 2026-12-28 11:30 UTC — Export latest build result table and artifacts
 - **Changed:** Added a check/comparison table document and copied latest APK, `handoff.md`, and `changelog.md` to `/storage/emulated/0/Download/OpenCode/`.
 - **Files:** `/storage/emulated/0/Download/OpenCode/FoTok-hasil-cek-dan-perbandingan-7b5a427.md`, `FoTok-48.0.4-arm64-7b5a427.apk`, `handoff.md`, `changelog.md`.

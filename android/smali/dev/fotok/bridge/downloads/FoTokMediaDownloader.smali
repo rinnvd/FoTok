@@ -534,6 +534,31 @@
 
     invoke-static {v0, p0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
+    # Keep the selected quality first; only step down when Android cannot read the video.
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :link_variants
+    if-lez v1, :variants_ready
+
+    add-int/lit8 v1, v1, -0x1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ldev/fotok/bridge/FoTokMediaVariant;
+
+    iput-object v2, v3, Ldev/fotok/bridge/FoTokMediaVariant;->fallback:Ldev/fotok/bridge/FoTokMediaVariant;
+
+    move-object v2, v3
+
+    goto :link_variants
+
+    :variants_ready
     return-object v0
 .end method
 
