@@ -54,13 +54,13 @@ Fix downloads that report success but appear only in MediaStore Audio. Preserve 
 
 ## Next steps
 
-1. Get user decision on uninstall/reinstall with data backup or provide the old keystore. Then install fixed APK, verify prefs hash remains `fb0ba715...`, and run a live network download check.
-2. Export final APK and docs to `/storage/emulated/0/Download/OpenCode/` after install verification.
+1. User asked only to export the fixed APK to `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-ec45ab1.apk`; done and verified. Installed FoTok is unchanged; user has not approved uninstall/reinstall or provided the old keystore.
+2. If the user later wants it installed over current FoTok without uninstall, obtain the original keystore. Otherwise agree on backup/uninstall/reinstall and then verify prefs hash and run a live network download check.
 
 ## Pointers
 
 - Repo root: `/root/projects/FoTok`; branch `ci/fork-debug-build`, remote `fork` = `rinnvd/FoTok`; latest commits `b937c4e` (docs), `7b5a427` (code), `835aeb3`.
-- Exported artifacts: `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-7b5a427.apk`, `FoTok-hasil-cek-dan-perbandingan-7b5a427.md`, `handoff.md`, `changelog.md`.
+- Exported artifacts: `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-ec45ab1.apk` (fixed APK, SHA-256 `42faf79b02184fe0c6d9796989b698783bbbd65f78d68478f7eba96f308f23f2`), `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-7b5a427.apk`, `FoTok-hasil-cek-dan-perbandingan-7b5a427.md`, `handoff.md`, `changelog.md`.
 - CI/artifact scripts: `/tmp/opencode/dl_artifact_parallel.sh`; gh binary `/tmp/opencode/ghbin/gh_2.108.0_linux_arm64/bin/gh`.
 - Device measurement scripts: `/tmp/opencode/compare_latest.sh`, `/tmp/opencode/compare_settings.sh`, `/tmp/opencode/cpu_probe.sh`; outputs `/tmp/opencode/compare-latest.txt`, `compare-settings.txt`, `cpu-probe.txt`.
 - GIF fixtures/test: `tests/fixtures/gif/reference.bin`, `/tmp/opencode/gifbench-rs` (disposable Rust benchmark), `/tmp/opencode/javabench` (disposable Java benchmark).

@@ -2,6 +2,13 @@
 
 All agent changes, newest first. Format: date, change, files, evidence, status.
 
+## 2026-12-30 04:27 UTC — Export fixed APK to shared Downloads
+- **Changed:** Copied the re-signed fixed APK to `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-ec45ab1.apk` per user request. Installed FoTok was not modified or uninstalled.
+- **Files:** `/storage/emulated/0/Download/OpenCode/FoTok-48.0.4-arm64-ec45ab1.apk` (from `dist/FoTok-48.0.4-arm64-ec45ab1-local.apk`), `handoff.md`, `changelog.md`.
+- **Why:** User asked to move the fixed APK to the shared OpenCode download folder.
+- **Verified:** SHA-256 of exported file `42faf79b02184fe0c6d9796989b698783bbbd65f78d68478f7eba96f308f23f2`, size 588M on shared storage; same hash as local signed artifact. Shared-storage ownership matches folder (`10221:1023`).
+- **Status:** verified (export only; not installed).
+
 ## 2026-12-30 04:24 UTC — Verify CI DEX and diagnose update signing
 - **Changed:** Verified the real `classes60.dex` from CI artifact `18210200509` in the isolated Android harness. Re-signed the CI artifact with the local debug key because the CI key was random. Documented that the re-signed APK cannot update the installed FoTok in place. No app data or installed FoTok changed; test package `dev.fotok.mediatest` removed.
 - **Files:** `target/classes60-ci.dex` (extracted from CI artifact), `dist/FoTok-48.0.4-arm64-ec45ab1.apk`, `dist/FoTok-48.0.4-arm64-ec45ab1-local.apk`, `handoff.md`, `changelog.md`.
